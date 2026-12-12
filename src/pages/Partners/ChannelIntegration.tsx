@@ -543,7 +543,7 @@ const ChannelIntegrationsPage: React.FC = () => {
           Track Order
         </a>
         <a
-          href="https://app.shiprocket.in/newlogin?rel=FooterStrip"
+          href="/pages/login"
           target="_blank"
           rel="noopener noreferrer"
           className="ch-mobile-btn ch-mobile-btn--purple"

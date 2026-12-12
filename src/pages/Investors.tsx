@@ -759,7 +759,7 @@ export const InvestorRelationsPage: React.FC = () => {
                 Terms &amp; Conditions
               </a>
               <a
-                href="https://www.shiprocket.in/privacy-policy/"
+                href="/shiprocketx/terms/"
                 className="ir-fluid-xs"
               >
                 Privacy Policy

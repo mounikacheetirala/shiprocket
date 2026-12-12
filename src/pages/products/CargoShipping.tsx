@@ -235,7 +235,7 @@ const RESOURCE_LINKS = [
     label: "India D2C Report",
     href: "https://www.shiprocket.in/india-d2c-report-2022/",
   },
-  { label: "Customer Stories", href: "https://www.shiprocket.in/customers/" },
+  { label: "Customer Stories", href: "pages/customers/" },
   {
     label: "Showcase Your Brand",
     href: "https://www.shiprocket.in/showcase-your-brand/",
@@ -243,11 +243,11 @@ const RESOURCE_LINKS = [
 ];
 
 const COMPANY_LINKS = [
-  { label: "About Us", href: "https://www.shiprocket.in/about-us/" },
-  { label: "Contact Us", href: "https://www.shiprocket.in/contact/" },
-  { label: "Customers", href: "https://www.shiprocket.in/customers/" },
+  { label: "About Us", href: "/pages/aboutus" },
+  { label: "Contact Us", href: "/pages/contactus/" },
+  { label: "Customers", href: "/pages/customers/" },
   { label: "Press Release", href: "https://www.shiprocket.in/press-release/" },
-  { label: "Careers", href: "https://careers.shiprocket.in/" },
+  { label: "Careers", href: "/pages/careers" },
   { label: "Investor Relations", href: "/investors/" },
   { label: "ESG", href: "https://www.shiprocket.in/esg/" },
 ];

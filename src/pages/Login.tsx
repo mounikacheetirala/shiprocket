@@ -424,7 +424,7 @@ export default function ShiprocketLogin(): React.JSX.Element {
               <p className="term-and-condtn">
                 By clicking on Continue, I accept the{' '}
                 <a
-                  href="https://www.shiprocket.in/merchant-agreement/"
+                href="/shiprocketx/terms/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -432,7 +432,7 @@ export default function ShiprocketLogin(): React.JSX.Element {
                 </a>{' '}
                 and{' '}
                 <a
-                  href="https://www.shiprocket.in/privacy-policy/"
+                href="/shiprocketx/terms/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

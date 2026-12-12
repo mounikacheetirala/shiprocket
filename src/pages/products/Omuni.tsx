@@ -822,7 +822,7 @@ const Omuni: React.FC = () => {
                         achieve their business goals
                       </p>
                       <a
-                        href="https://www.shiprocket.in/customers/"
+                        href="/pages/customers"
                         className="dropdown-know-more"
                       >
                         Know more →

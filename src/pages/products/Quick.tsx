@@ -357,10 +357,10 @@ const FOOTER_RESOURCES = [
 ];
 
 const FOOTER_COMPANY = [
-  { label: 'About Us', href: '/about-us/' },
-  { label: 'Contact Us', href: '/contact/' },
-  { label: 'Customers', href: 'https://www.shiprocket.in/customers/' },
-  { label: 'Careers', href: 'https://careers.shiprocket.in/' },
+  { label: 'About Us', href: '/pages/aboutus' },
+  { label: 'Contact Us', href: '/pages/contactus' },
+  { label: 'Customers', href: '/pages/customers' },
+  { label: 'Careers', href: '/pages/careers/' },
   { label: 'Investor Relations', href: '/investors' },
 ];
 

@@ -336,16 +336,16 @@ export default function SiteFooter() {
               <h4>Company</h4>
               <ul>
                 <li>
-                  <a href="/about-us/">About Us</a>
+                  <a href="/pages/aboutus/">About Us</a>
                 </li>
                 <li>
-                  <a href="/contact/">Contact Us</a>
+                  <a href="/pages/contactus/">Contact Us</a>
                 </li>
                 <li>
-                  <a href="https://www.shiprocket.in/customers/">Customers</a>
+                  <a href="/pages/customers/">Customers</a>
                 </li>
                 <li>
-                  <a href="https://careers.shiprocket.in/">Careers</a>
+                  <a href="/pages/careers/">Careers</a>
                 </li>
                 <li>
                   <a href="/investors">
@@ -356,7 +356,7 @@ export default function SiteFooter() {
               <h4 className="site-footer-mt-sub">Support</h4>
               <ul>
                 <li>
-                  <a href="https://support.shiprocket.in/support/home">
+                  <a href="https://support.shiprocket.in/support/hom">
                     Help Center
                   </a>
                 </li>

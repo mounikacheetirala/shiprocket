@@ -58,7 +58,7 @@ const SHIPPING_ITEMS: NavDropdownItem[] = [
   {
     label: "Hyperlocal",
     description: "Speedy intercity deliveries, within hours",
-    href: "https://www.shiprocket.in/hyperlocal/",
+    href: "/products/quick",
     icon: "⚡",
   },
 ];
@@ -67,7 +67,7 @@ const FULFILLMENT_ITEMS: NavDropdownItem[] = [
   {
     label: "Warehousing",
     description: "35+ warehouses, closest-to-buyer storage",
-    href: "/",
+    href: "/products/fulfillment",
     icon: "🏭",
   },
   {
@@ -79,9 +79,8 @@ const FULFILLMENT_ITEMS: NavDropdownItem[] = [
   {
     label: "Omnichannel",
     description: "End-to-end unified retail enablement solution",
-    href: "/products/omuni/",
+    href: "/products/omuni",
     icon: "🏬",
-    external: true,
   },
 ];
 
@@ -89,7 +88,7 @@ const GROWTH_ITEMS: NavDropdownItem[] = [
   {
     label: "Fastrr Assist",
     description: "WhatsApp-powered communication tool",
-    href: "https://www.shiprocket.in/engage360/",
+    href: "/products/fastrr",
     icon: "💬",
   },
   {
@@ -107,13 +106,13 @@ const GROWTH_ITEMS: NavDropdownItem[] = [
   {
     label: "Fastrr By Shiprocket",
     description: "India's first AI Native Pre-Order Suite",
-    href: "https://www.fastrr.ai/",
+    href: "/products/fastrr",
     icon: "🚀",
   },
   {
     label: "Amplify",
     description: "Influencer marketing for everyone",
-    href: "https://www.shiprocket.in/amplify/",
+    href: "/products/ondc",
     icon: "📣",
   },
   {
@@ -134,7 +133,7 @@ const DELIGHT_ITEMS: NavDropdownItem[] = [
   {
     label: "PostShip",
     description: "Branded post-purchase experience",
-    href: "https://www.shiprocket.in/post-purchase-tracking/",
+    href: "/products/delight-tracking",
     icon: "📬",
   },
   {
@@ -159,15 +158,9 @@ const DELIGHT_ITEMS: NavDropdownItem[] = [
 
 const VAS_LINKS: { label: string; href: string }[] = [
   { label: "Delivery Boost", href: "/products/delivery-boost" },
-  {
-    label: "Dark Stores",
-    href: "/products/darkstore",
-  },
-  {
-    label: "Delight Tracking",
-    href: "/products/delight-tracking",
-  },
-  { label: "Instant COD", href: "https://www.shiprocket.in/instant-cod/" },
+  { label: "Dark Stores", href: "/products/darkstore" },
+  { label: "Delight Tracking", href: "/products/delight-tracking" },
+  { label: "Instant COD", href: "/products/cod" },
 ];
 
 const PLATFORM_FEATURES: NavDropdownItem[] = [
@@ -227,9 +220,8 @@ const RESOURCE_HELP: NavDropdownItem[] = [
   },
   {
     label: "Knowledge Base",
-    href: "https://support.shiprocket.in/support/home",
+    href: "/resources/knowledge-base",
     icon: "📚",
-    external: true,
   },
   {
     label: "Developers",
@@ -272,7 +264,7 @@ const FULFILLMENT_SUB_NAV: { label: string; href: string; isCurrent?: boolean }[
     label: "Channel Integrations",
     href: "/partners/channel-integrations",
   },
-  { label: "Blog", href: "./pages/Resources/Blog" },
+  { label: "Blog", href: "/resources/blog" },
 ];
 
 const REGION_TABS: RegionTabItem[] = [
@@ -400,10 +392,10 @@ const NETWORK_BLOGS: NetworkBlogCardItem[] = [
     categories: [
       {
         label: "Fulfillment Operations",
-        href: "https://fulfillment.shiprocket.in/blog/category/fulfillment-operations/",
+        href: "/resources/blog",
       },
     ],
-    url: "https://fulfillment.shiprocket.in/blog/best-logistics-company-in-india/",
+    url: "/resources/blog",
     imageSrc:
       "https://d2lewffsa8rdxy.cloudfront.net/wp-content/uploads/2022/11/Best-Logistics-Company-in-India.jpg",
     imageAlt: "logistics company in India",
@@ -413,14 +405,14 @@ const NETWORK_BLOGS: NetworkBlogCardItem[] = [
     categories: [
       {
         label: "Inventory Management",
-        href: "https://fulfillment.shiprocket.in/blog/category/inventory-management/",
+        href: "/resources/blog",
       },
       {
         label: "Warehousing",
-        href: "https://fulfillment.shiprocket.in/blog/category/warehouse-management/",
+        href: "/resources/blog",
       },
     ],
-    url: "https://fulfillment.shiprocket.in/blog/efficient-logistics-system-for-supply-chain/",
+    url: "/resources/blog",
     imageSrc:
       "https://d2lewffsa8rdxy.cloudfront.net/wp-content/uploads/2021/11/Logistics-System.jpg",
     imageAlt: "Logistics System",
@@ -430,10 +422,10 @@ const NETWORK_BLOGS: NetworkBlogCardItem[] = [
     categories: [
       {
         label: "Fulfillment Operations",
-        href: "https://fulfillment.shiprocket.in/blog/category/fulfillment-operations/",
+        href: "/resources/blog",
       },
     ],
-    url: "https://fulfillment.shiprocket.in/blog/improve-last-mile-delivery-3pl-fulfillment/",
+    url: "/resources/blog",
     imageSrc:
       "https://d2lewffsa8rdxy.cloudfront.net/wp-content/uploads/2021/09/6th-Sep-SRF-Blog.jpg",
     imageAlt: "Last-Mile Delivery",
@@ -443,63 +435,63 @@ const NETWORK_BLOGS: NetworkBlogCardItem[] = [
 const WAREHOUSE_LOCATIONS: { label: string; href: string }[] = [
   {
     label: "Warehouse in Ahmedabad",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-ahmedabad/",
+    href: "/top-locations/ahmedabad",
   },
   {
     label: "Warehouse in Bengaluru",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-bengaluru/",
+    href: "/top-locations/bangalore",
   },
   {
     label: "Warehouse in Chennai",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-chennai/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Delhi NCR",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-delhi/",
+    href: "/top-locations/delhi",
   },
   {
     label: "Warehouse in Faridabad",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-faridabad/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Gurugram",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-gurugram/",
+    href: "/top-locations/gurgaon",
   },
   {
     label: "Warehouse in Guwahati",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-guwahati/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Hyderabad",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-hyderabad/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Jaipur",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-jaipur/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Kolkata",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-kolkata/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Lucknow",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-lucknow/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Ludhiana",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-ludhiana/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Mumbai",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-mumbai/",
+    href: "/top-locations/mumbai",
   },
   {
     label: "Warehouse in Sonipat",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-sonipat/",
+    href: "/fulfillment/network",
   },
   {
     label: "Warehouse in Surat",
-    href: "https://fulfillment.shiprocket.in/warehouse-in-surat/",
+    href: "/fulfillment/network",
   },
 ];
 
@@ -705,7 +697,7 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
                         Refer sellers to Shiprocket and unlock exciting rewards
                       </p>
                       <a
-                        href="https://www.shiprocket.in/refer-and-earn/"
+                        href="/platform/all-features"
                         className="dropdown-know-more"
                       >
                         Know more →
@@ -844,9 +836,7 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
                         achieve their business goals
                       </p>
                       <a
-                        href="https://www.youtube.com/watch?v=qOmyJ0U7c34"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/pages/careers"
                         className="dropdown-know-more"
                       >
                         Know more →
@@ -858,17 +848,11 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
             </ul>
 
             <div className="mobile-actions">
-              <a
-                href="https://app.shiprocket.in/login"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="/pages/login">
                 Log In
               </a>
               <a
-                href="pages/login"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/pages/login"
                 className="mobile-signup"
               >
                 Try For Free
@@ -879,16 +863,12 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
           <div className="navbar-actions">
             <a
               href="/pages/login"
-              target="_blank"
-              rel="noopener noreferrer"
               className="login-button"
             >
               Log In
             </a>
             <a
               href="/pages/login"
-              target="_blank"
-              rel="noopener noreferrer"
               className="signup-button"
             >
               Try For Free
@@ -900,7 +880,7 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
       {/* Shiprocket Fulfillment Sub-Navigation Bar */}
       <div className="srf-net-subbar">
         <div className="sra-inner srf-net-subbar__inner">
-          <a href="/" className="srf-net-subbar__brand">
+          <a href="/products/fulfillment" className="srf-net-subbar__brand">
             <img
               src="https://fulfillment.shiprocket.in/wp-content/uploads/2023/07/srfLogo-1.svg"
               alt="srfLogo"
@@ -1064,9 +1044,7 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
 
             <div className="srf-net-video-frame">
               <a
-                href="https://www.youtube.com/watch?v=qOmyJ0U7c34"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/pages/careers"
               >
                 <img
                   src="https://d2lewffsa8rdxy.cloudfront.net/wp-content/uploads/2023/06/n6.webp"
@@ -1087,7 +1065,7 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
 
             <div className="srf-net-blogs__grid">
               {NETWORK_BLOGS.map((post) => (
-                <article key={post.url} className="srf-net-blog-card">
+                <article key={post.title} className="srf-net-blog-card">
                   <a href={post.url} className="srf-net-blog-card__img">
                     <img
                       src={post.imageSrc}
@@ -1098,8 +1076,8 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
                   </a>
                   <div className="srf-net-blog-card__body">
                     <div className="srf-net-blog-cats">
-                      {post.categories.map((cat) => (
-                        <a key={cat.href} href={cat.href}>
+                      {post.categories.map((cat, idx) => (
+                        <a key={`${cat.label}-${idx}`} href={cat.href}>
                           {cat.label}
                         </a>
                       ))}
@@ -1333,21 +1311,11 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
                   </a>
                 </p>
                 <p>
-                  <a
-                    href="tel:+919266623006"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    +91-9266623006
-                  </a>
+                  <a href="tel:+919266623006">+91-9266623006</a>
                 </p>
                 <p>
                   <span>Shiprocket</span>{" "}
-                  <a
-                    href="https://www.google.com/maps/place/Plot+416,+Shiprocket,+Phase+III,+Udyog+Vihar,+Sector+19,+Gurugram,+Haryana+122002/@28.5085443,77.0899286,18z/data=!4m6!3m5!1s0x390d191434daa67b:0x945a7a490b698ea3!8m2!3d28.508648!4d77.089891!16s%2Fg%2F11sdskg1wc"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href="/pages/contactus">
                     Shiprocket 416, Udyog Vihar III, Sector 20, Gurugram,
                     Haryana 122008
                   </a>
@@ -1358,8 +1326,8 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
             <div className="srf-net-footer__col">
               <h4>Our Locations</h4>
               <ul>
-                {WAREHOUSE_LOCATIONS.map((loc) => (
-                  <li key={loc.href}>
+                {WAREHOUSE_LOCATIONS.map((loc, idx) => (
+                  <li key={`${loc.label}-${idx}`}>
                     <a href={loc.href}>{loc.label}</a>
                   </li>
                 ))}
@@ -1370,25 +1338,19 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
               <h4>Resources</h4>
               <ul>
                 <li>
-                  <a href="/track-order">
-                    Track Order
-                  </a>
+                  <a href="/track-order">Track Order</a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/blog/">Blog</a>
+                  <a href="/resources/blog">Blog</a>
                 </li>
                 <li>
                   <a href="/resources/ebooks">Ebooks</a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/pricing/">
-                    Pricing
-                  </a>
+                  <a href="/pricing">Pricing</a>
                 </li>
                 <li>
-                  <a href="/resources/encyclopedia">
-                    Encyclopedia
-                  </a>
+                  <a href="/resources/encyclopedia">Encyclopedia</a>
                 </li>
                 <li>
                   <a href="/resources/shipping-rate-calculator">
@@ -1405,26 +1367,18 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
               <h4 className="srf-net-mt-sub">Quick Guides</h4>
               <ul>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/blog/3pl-logistics/">
-                    3PL Logistics
-                  </a>
+                  <a href="/fulfillment/solutions">3PL Logistics</a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/blog/fulfillment-services/">
-                    Fulfillment Services
-                  </a>
+                  <a href="/products/fulfillment">Fulfillment Services</a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/blog/fulfillment-center-vs-distribution-center/">
+                  <a href="/fulfillment/network">
                     Fulfillment vs Distribution Center
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://www.shiprocket.in/blog/warehouse-inventory-management/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href="/resources/knowledge-base">
                     Warehouse Inventory Management
                   </a>
                 </li>
@@ -1435,29 +1389,21 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
               <h4>Services</h4>
               <ul>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/ecommerce-order-fulfillment/">
-                    Order Fulfillment
-                  </a>
+                  <a href="/products/fulfillment">Order Fulfillment</a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/3pl-logistics-services/">
-                    3PL Logistics Services
-                  </a>
+                  <a href="/fulfillment/solutions">3PL Logistics Services</a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/next-day-delivery/">
-                    Next Day Delivery
-                  </a>
+                  <a href="/services/next-day-delivery">Next Day Delivery</a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/ecommerce-warehouse-and-logistics/">
+                  <a href="/fulfillment/network">
                     eCommerce Warehouse Services
                   </a>
                 </li>
                 <li>
-                  <a href="https://fulfillment.shiprocket.in/one-day-delivery/">
-                    One Day Delivery
-                  </a>
+                  <a href="/services/same-day-delivery">One Day Delivery</a>
                 </li>
               </ul>
             </div>
@@ -1466,30 +1412,26 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
               <h4>Company</h4>
               <ul>
                 <li>
-                  <a href="https://www.shiprocket.in/about-us/">About Us</a>
+                  <a href="/pages/aboutus">About Us</a>
                 </li>
                 <li>
-                  <a href="https://www.shiprocket.in/contact/">Contact Us</a>
+                  <a href="/pages/contactus">Contact Us</a>
                 </li>
                 <li>
-                  <a href="#customer-stories">Customers</a>
+                  <a href="/pages/careers">Customers</a>
                 </li>
                 <li>
-                  <a href="https://careers.shiprocket.in/">Careers</a>
+                  <a href="/pages/careers">Careers</a>
                 </li>
                 <li>
-                  <a href="/investors">
-                    Company Updates
-                  </a>
+                  <a href="/investors">Company Updates</a>
                 </li>
               </ul>
 
               <h4 className="srf-net-mt-sub">Support</h4>
               <ul>
                 <li>
-                  <a href="https://support.shiprocket.in/support/home">
-                    Help Center
-                  </a>
+                  <a href="/resources/faq">Help Center</a>
                 </li>
               </ul>
             </div>
@@ -1498,20 +1440,8 @@ const ShiprocketFulfillmentNetworkPage: React.FC = () => {
           <div className="srf-net-footer__bottom">
             <p>© 2026 Shiprocket Fulfillment. All rights reserved.</p>
             <div className="srf-net-legal-links">
-              <a
-                href="https://www.shiprocket.in/privacy-policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Privacy Policy
-              </a>
-              <a
-                href="https://www.shiprocket.in/refund-cancellation-policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Refund &amp; Cancellation Policy
-              </a>
+              <a href="/resources/faq">Privacy Policy</a>
+              <a href="/resources/faq">Refund &amp; Cancellation Policy</a>
             </div>
           </div>
         </div>

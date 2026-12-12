@@ -491,7 +491,7 @@ const ShiprocketXChannelIntegrationsPage: React.FC = () => {
                 </h2>
               </div>
               <a
-                href="/products/shiprocketx"
+                href="/pages/login"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="srx-ci-grad-btn"

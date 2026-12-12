@@ -482,10 +482,10 @@ const InstantPickup: React.FC = () => {
             <div className="sr-dt-footer-col">
               <h4>Company</h4>
               <ul>
-                <li><a href="https://www.shiprocket.in/about-us/">About Us</a></li>
-                <li><a href="https://www.shiprocket.in/contact/">Contact Us</a></li>
-                <li><a href="https://www.shiprocket.in/customers/">Customers</a></li>
-                <li><a href="https://careers.shiprocket.in/">Careers</a></li>
+                <li><a href="/pages/aboutus">About Us</a></li>
+                <li><a href="/pages/contactus/">Contact Us</a></li>
+                <li><a href="/pages/customers">Customers</a></li>
+                <li><a href="/pages/careers">Careers</a></li>
                 <li><a href="/investors">Investor Relations</a></li>
               </ul>
             </div>

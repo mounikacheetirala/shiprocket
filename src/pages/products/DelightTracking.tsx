@@ -640,16 +640,16 @@ const DelightTracking: React.FC = () => {
               <h4>Company</h4>
               <ul>
                 <li>
-                  <a href="https://www.shiprocket.in/about-us/">About Us</a>
+                  <a href="/pages/aboutus">About Us</a>
                 </li>
                 <li>
-                  <a href="https://www.shiprocket.in/contact/">Contact Us</a>
+                  <a href="/pages/contactus">Contact Us</a>
                 </li>
                 <li>
-                  <a href="https://www.shiprocket.in/customers/">Customers</a>
+                  <a href="/pages/customers">Customers</a>
                 </li>
                 <li>
-                  <a href="https://careers.shiprocket.in/">Careers</a>
+                  <a href="/pages/careers">Careers</a>
                 </li>
                 <li>
                   <a href="/investors">

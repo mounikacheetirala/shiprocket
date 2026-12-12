@@ -84,9 +84,16 @@ import ShiprocketFulfillmentSolutionsPage from "./pages/Solutions";
 import SrocketFulfillmentRushPagehip from "./pages/Rush";
 import ShiprocketFulfillmentNetworkPage from "./pages/Network";
 import ShiprocketLogin from "./pages/Login";
+import AboutUsPage from "./pages/AboutUs";
+import ContactUsPage from "./pages/Contact";
+import CustomerStoriesPage from "./pages/Careers";
 
 export const pageRoutes: { path: string; element: ReactElement; aliases: string[] }[] = [
    { path: "/pages/login", element: <ShiprocketLogin />, aliases: ["/login"] },
+   { path: "/pages/aboutus", element: <AboutUsPage />, aliases: ["/aboutus"] },
+   { path: "/pages/contactus", element: <ContactUsPage />, aliases: ["/contactus"] },
+   { path: "/pages/careers", element: <CustomerStoriesPage />, aliases: ["/careers"] },
+
   { path: "/products/cargo", element: <CargoShipping />, aliases: ["/cargo"] },
   { path: "/products/quick", element: <Quick />, aliases: ["/quick"] },
   { path: "/products/fulfillment", element: <Fulfillment />, aliases: ["/fulfillment"] },
