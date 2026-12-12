@@ -96,22 +96,16 @@ import SustainabilityPage from "./pages/investors/Sustainability";
 
 
 export const pageRoutes: { path: string; element: ReactElement; aliases: string[] }[] = [
-   { path: "/pages/login", element: <ShiprocketLogin />, aliases: ["/login"] },
-   { path: "/pages/aboutus", element: <AboutUsPage />, aliases: ["/aboutus"] },
-   { path: "/pages/contactus", element: <ContactUsPage />, aliases: ["/contactus"] },
-   { path: "/pages/careers", element: <CustomerStoriesPage />, aliases: ["/careers"] },
-
-   { path: "/pages/investors/announcements", element: <AnnouncementsPage />, aliases: ["/announcements"] },
-      { path: "/pages/investors/disclosure", element: <DisclosuresReg46Page />, aliases: ["/disclosure"] },
-         { path: "/pages/investors/investor-contact", element: <InvestorContactPage />, aliases: ["/investor-contact"] },
-   { path: "/pages/investors/result", element: <InvestorResultsPage />, aliases: ["/investor-result"] },
-            { path: "/pages/investors/IPODisclosure", element: <IpoDisclosuresPage />, aliases: ["/ipodisclosure"] },
-               { path: "/pages/investors/sustainability", element: <SustainabilityPage />, aliases: ["/sustainability"] },
-
-
-
-
-
+  { path: "/pages/login", element: <ShiprocketLogin />, aliases: ["/login"] },
+  { path: "/pages/aboutus", element: <AboutUsPage />, aliases: ["/aboutus"] },
+  { path: "/pages/contactus", element: <ContactUsPage />, aliases: ["/contactus"] },
+  { path: "/pages/careers", element: <CustomerStoriesPage />, aliases: ["/careers"] },
+  { path: "/pages/investors/announcements", element: <AnnouncementsPage />, aliases: ["/announcements"] },
+  { path: "/pages/investors/disclosure", element: <DisclosuresReg46Page />, aliases: ["/disclosure"] },
+  { path: "/pages/investors/investor-contact", element: <InvestorContactPage />, aliases: ["/investor-contact"] },
+  { path: "/pages/investors/result", element: <InvestorResultsPage />, aliases: ["/investor-result"] },
+  { path: "/pages/investors/IPODisclosure", element: <IpoDisclosuresPage />, aliases: ["/ipodisclosure"] },
+  { path: "/pages/investors/sustainability", element: <SustainabilityPage />, aliases: ["/sustainability"] },
   { path: "/products/cargo", element: <CargoShipping />, aliases: ["/cargo"] },
   { path: "/products/quick", element: <Quick />, aliases: ["/quick"] },
   { path: "/products/fulfillment", element: <Fulfillment />, aliases: ["/fulfillment"] },
@@ -185,8 +179,8 @@ export const pageRoutes: { path: string; element: ReactElement; aliases: string[
   { path: "/shiprocketx/india-to-russia", element: <IndiaToRussia />, aliases: ["/india-to-russia"] },
   { path: "/shiprocketx/india-to-canada", element: <IndiaToCanada />, aliases: ["/india-to-canada"] },
   { path: "/shiprocketx/india-to-usa", element: <IndiaToRussia />, aliases: ["/india-to-russia"] },
-    { path: "/shiprocketx/india-to-australia", element: <IndiaToRussia />, aliases: ["/india-to-russia"] },
-      { path: "/shiprocketx/india-to-germany", element: <IndiaToRussia />, aliases: ["/india-to-russia"] },
+  { path: "/shiprocketx/india-to-australia", element: <IndiaToRussia />, aliases: ["/india-to-russia"] },
+  { path: "/shiprocketx/india-to-germany", element: <IndiaToRussia />, aliases: ["/india-to-russia"] },
   { path: "/pricing", element: <Pricing />, aliases: [] },
   { path: "/track-order", element: <TrackOrder />, aliases: ["/track"] },
   { path: "/investors", element: <Investors />, aliases: [] },

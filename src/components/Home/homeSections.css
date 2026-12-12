@@ -220,7 +220,7 @@ body {
 .sr-feature-content {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.5fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.5fr);
   align-items: center;
   column-gap: clamp(3rem, 7vw, 7.5rem); /* more space between text & image */
   row-gap: clamp(1.75rem, 3.5vw, 2.5rem); /* space when stacked */
@@ -258,14 +258,14 @@ body {
 
 .sr-feature-highlight {
   width: 100%;
-  padding-block: clamp(9.75rem, 9.2vw, 9.75rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem); /* was 9.75rem (156px) top & bottom */
 }
 
 .sr-feature-image img {
   display: block;
   width: 100%;
   max-width: min(460px, 100%);
-  max-height: clamp(240px, 34vw, 360px);
+  max-height: clamp(200px, 26vw, 300px);
   height: auto;
   object-fit: contain;
 }
@@ -1375,4 +1375,301 @@ body {
 .sr-cta-content > div {
   min-width: 0;
   flex: 0 1 auto;
+}
+
+/* ==========================================================================
+   FEATURE HIGHLIGHT — polished layout
+   - Each section is a white rounded card (max 1180px) on its coloured background
+   - Two balanced columns, text + image vertically centred
+   - Clear type scale, readable line length, pill-style link with hover
+   - Stacks neatly on tablet / mobile
+   Tweak spacing with the variables below.
+   ========================================================================== */
+:root {
+  --fh-pad-y: clamp(2.5rem, 5vw, 4.5rem);   /* top & bottom space of each section */
+  --fh-max: 1180px;                          /* content width                      */
+  --fh-gap: clamp(1.5rem, 5vw, 4rem);          /* space between text and image       */
+}
+
+:root:root .sr-feature-highlight {
+  width: 100%;
+  padding-block: var(--fh-pad-y) !important;
+  padding-inline: 0 !important;
+  overflow: hidden;
+}
+
+:root:root .sr-feature-highlight .sr-feature-content {
+  /* the card */
+  width: calc(100% - (2 * clamp(1rem, 4vw, 3rem))) !important;
+  max-width: var(--fh-max) !important;
+  margin-inline: auto !important;
+  padding: clamp(1.5rem, 3.5vw, 3rem) !important;
+  box-sizing: border-box !important;
+  background: #ffffff;
+  border: 1px solid rgba(115, 90, 229, 0.12);
+  border-radius: clamp(16px, 2vw, 24px);
+  box-shadow: 0 10px 40px rgba(35, 25, 100, 0.08);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--fh-gap);
+  row-gap: 1.75rem;
+}
+
+:root:root .sr-feature-highlight .sr-feature-content:hover {
+  box-shadow: 0 18px 50px rgba(35, 25, 100, 0.13);
+  transform: translateY(-3px);
+}
+
+/* ---- text ---- */
+.sr-feature-highlight .sr-feature-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sr-feature-highlight .sr-feature-text h3 {
+  margin: 0 0 0.85rem;
+  color: var(--sr-navy);
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sr-feature-highlight .sr-feature-text p {
+  margin: 0 0 1.5rem;
+  max-width: 46ch;
+  color: #55536b;
+  font-size: clamp(0.98rem, 1.2vw, 1.0625rem);
+  line-height: 1.7;
+}
+
+/* ---- link as a pill button ---- */
+.sr-feature-highlight .sr-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  color: var(--sr-purple);
+  background: #ffffff;
+  border: 1px solid rgba(115, 90, 229, 0.35);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sr-feature-highlight .sr-text-link span {
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.sr-feature-highlight .sr-text-link:hover,
+.sr-feature-highlight .sr-text-link:focus-visible {
+  color: #ffffff;
+  background: var(--sr-purple);
+  border-color: var(--sr-purple);
+  box-shadow: 0 8px 20px rgba(115, 90, 229, 0.28);
+}
+
+.sr-feature-highlight .sr-text-link:hover span,
+.sr-feature-highlight .sr-text-link:focus-visible span {
+  transform: translate(2px, -2px);
+}
+
+/* ---- image ---- */
+.sr-feature-highlight .sr-feature-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: clamp(14px, 1.6vw, 20px);
+  background: #f6f4ff;
+  background: color-mix(in srgb, var(--sr-purple) 7%, #ffffff);
+}
+
+.sr-feature-highlight .sr-feature-image img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  max-height: clamp(200px, 24vw, 280px);
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+/* reversed rows: image on the left */
+.sr-feature-highlight.reverse .sr-feature-text  { order: 2; }
+.sr-feature-highlight.reverse .sr-feature-image { order: 1; }
+
+/* ---- tablet & mobile: stack, text first ---- */
+@media (max-width: 900px) {
+  :root:root .sr-feature-highlight { padding-block: clamp(2rem, 6vw, 2.75rem) !important; }
+
+  :root:root .sr-feature-highlight .sr-feature-content {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .sr-feature-highlight .sr-feature-text,
+  .sr-feature-highlight.reverse .sr-feature-text  { order: 1; }
+  .sr-feature-highlight .sr-feature-image,
+  .sr-feature-highlight.reverse .sr-feature-image { order: 2; }
+
+  .sr-feature-highlight .sr-feature-text p { max-width: 60ch; margin-bottom: 1.25rem; }
+
+  .sr-feature-highlight .sr-feature-image img {
+    max-width: min(420px, 100%);
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root:root .sr-feature-highlight .sr-feature-content { padding: 1.25rem !important; border-radius: 16px; }
+  .sr-feature-highlight .sr-feature-text h3 { font-size: 1.45rem; }
+  .sr-feature-highlight .sr-text-link { padding: 0.55rem 1rem; font-size: 0.9rem; }
+  .sr-feature-highlight .sr-feature-image img { max-height: 200px; }
+}
+
+
+/* ==========================================================================
+   FEATURE HIGHLIGHT CARDS — THREE-COLUMN GRID
+   (the seven highlights grouped in <section className="sr-feature-cards"> in Home.tsx)
+   - Each highlight becomes a pastel card (colour comes from its `background` prop)
+   - Image on top, text below, link pinned to the bottom so cards line up
+   - 3 columns on desktop, 2 on tablet, 1 on mobile
+   - A leftover last card spans the full width
+   ========================================================================== */
+.sr-feature-cards {
+  width: 100%;
+  background: #fffbed;                      /* same as the "Skyrocket" intro above */
+  padding-block: clamp(1rem, 2vw, 1.5rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.sr-feature-cards__inner {
+  width: 100%;
+  max-width: none;                          /* full screen width */
+  margin-inline: 0;
+  padding-inline: clamp(0.75rem, 2vw, 2rem); /* small edge gutter */
+  box-sizing: border-box;
+}
+
+.sr-feature-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: stretch;
+}
+
+/* the card (outer section keeps its inline pastel background) */
+:root:root .sr-feature-cards .sr-feature-highlight {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.15rem, 1.8vw, 1.5rem) !important;
+  border-radius: clamp(16px, 2vw, 24px);
+  border: 1px solid rgba(35, 25, 100, 0.07);
+  box-shadow: 0 8px 30px rgba(35, 25, 100, 0.06);
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root:root .sr-feature-cards .sr-feature-highlight:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(35, 25, 100, 0.13);
+}
+
+/* inside the card: no second card, single column, image first */
+:root:root .sr-feature-cards .sr-feature-highlight .sr-feature-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+:root:root .sr-feature-cards .sr-feature-highlight .sr-feature-content:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+:root:root .sr-feature-cards .sr-feature-highlight .sr-feature-image,
+:root:root .sr-feature-cards .sr-feature-highlight.reverse .sr-feature-image { order: 1; }
+
+:root:root .sr-feature-cards .sr-feature-highlight .sr-feature-text,
+:root:root .sr-feature-cards .sr-feature-highlight.reverse .sr-feature-text {
+  order: 2;
+  flex: 1 1 auto;
+}
+
+.sr-feature-cards .sr-feature-image {
+  background: rgba(255, 255, 255, 0.7);
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  min-height: clamp(170px, 17vw, 300px);
+}
+
+.sr-feature-cards .sr-feature-image img {
+  max-height: clamp(140px, 15vw, 260px);
+}
+
+.sr-feature-cards .sr-feature-text h3 {
+  font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+}
+
+.sr-feature-cards .sr-feature-text p {
+  max-width: none;
+  flex: 1 1 auto;
+  font-size: clamp(0.95rem, 1.1vw, 1rem);
+}
+
+.sr-feature-cards .sr-text-link { margin-top: auto; }
+
+/* tablet: 2 columns */
+@media (max-width: 1024px) {
+  .sr-feature-cards__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* leftover last card spans the full row, image beside text
+   (desktop: 7 cards = 3+3+1, tablet: 7 cards = 2+2+2+1) */
+@media (min-width: 1025px) {
+  .sr-feature-cards__grid > .sr-feature-highlight:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  :root:root .sr-feature-cards__grid > .sr-feature-highlight:last-child:nth-child(3n + 1) .sr-feature-content {
+    flex-direction: row; align-items: center; gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  :root:root .sr-feature-cards__grid > .sr-feature-highlight:last-child:nth-child(3n + 1) :is(.sr-feature-image, .sr-feature-text) {
+    flex: 1 1 0; min-width: 0;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sr-feature-cards__grid > .sr-feature-highlight:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  :root:root .sr-feature-cards__grid > .sr-feature-highlight:last-child:nth-child(odd) .sr-feature-content {
+    flex-direction: row; align-items: center; gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  :root:root .sr-feature-cards__grid > .sr-feature-highlight:last-child:nth-child(odd) :is(.sr-feature-image, .sr-feature-text) {
+    flex: 1 1 0; min-width: 0;
+  }
+}
+
+/* mobile: one column */
+@media (max-width: 768px) {
+  .sr-feature-cards__grid { grid-template-columns: minmax(0, 1fr); }
+  .sr-feature-cards .sr-feature-image { min-height: 170px; }
 }

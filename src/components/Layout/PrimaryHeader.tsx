@@ -540,7 +540,7 @@ export default function PrimaryHeader({
         {/* RIGHT ACTION BUTTONS */}
         <div className="navbar-actions">
           <a
-            href="/page/login"
+            href="/pages/login"
             target="_blank"
             rel="noreferrer"
             className="login-button"

@@ -594,7 +594,7 @@ export default function ShiprocketLogin(): React.JSX.Element {
                         </h5>
                         <p>{card.desc}</p>
                         <a
-                          href={card.signupUrl}
+                          href={"/pages/login"}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="sr-card-cta"
@@ -725,7 +725,7 @@ export default function ShiprocketLogin(): React.JSX.Element {
                 <h6>
                   Ship Delightful Experiences <br /> With Shiprocket
                 </h6>
-                <a href="https://app.shiprocket.in/register" className="sr-bottom-btn">
+                <a href="/pages/login" className="sr-bottom-btn">
                   Sign up for free
                 </a>
               </div>

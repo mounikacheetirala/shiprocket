@@ -1161,3 +1161,63 @@
   padding-inline: 0 !important;
   padding-block: 0 !important;
 }
+
+/* ==========================================================================
+   COMPACT PRIMARY NAVBAR (reduced height)
+   Other page stylesheets (Rush.css etc.) set min-height:82px on
+   .navbar-container / .nav-item > a, which made the header ~99px tall.
+   Change --hdr-link-pad / --hdr-logo-h below to make it taller or shorter.
+   ========================================================================== */
+:root {
+  --hdr-link-pad: 12px;     /* vertical padding of each nav link  */
+  --hdr-logo-h: 24px;      /* logo height                        */
+  --hdr-btn-size: 38px;    /* mobile menu (hamburger) button     */
+}
+
+:root:root .site-header .navbar-container,
+:root:root .site-header.site-header--shared .navbar-container {
+  min-height: 0 !important;
+  height: auto !important;
+  gap: 1rem !important;
+}
+
+:root:root .site-header :is(.main-navigation, .nav-menu, .nav-item) {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+:root:root .site-header .nav-item > a {
+  min-height: 0 !important;
+  padding-block: var(--hdr-link-pad) !important;
+  line-height: 1.2 !important;
+}
+
+:root:root .site-header .navbar-logo img {
+  height: var(--hdr-logo-h) !important;
+  width: auto !important;
+}
+
+:root:root .site-header :is(.login-button, .signup-button) {
+  padding: 0.4rem 1rem !important;
+  font-size: 0.82rem !important;
+  line-height: 1.2 !important;
+}
+
+:root:root .site-header .mobile-menu-button {
+  width: var(--hdr-btn-size) !important;
+  height: var(--hdr-btn-size) !important;
+  padding: 0 7px !important;
+  gap: 3px !important;
+  margin-block: 4px;
+}
+
+@media (max-width: 1120px) {
+  :root:root .site-header .navbar-container,
+  :root:root .site-header.site-header--shared .navbar-container {
+    padding: 4px 12px !important;
+  }
+  /* mobile slide-down panel opens right under the slimmer bar */
+  :root:root .site-header .main-navigation {
+    max-height: calc(100dvh - 110px) !important;
+  }
+}

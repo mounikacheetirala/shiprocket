@@ -1513,3 +1513,24 @@ body,
   .srf-mega-4col .srf-mega-columns { grid-template-columns:minmax(0,1fr) !important; }
   .srf-offerings-grid { grid-template-columns:minmax(0,1fr) !important; }
 }
+
+
+/* ==========================================================================
+   SPACE ON THE LEFT & RIGHT OF THE NAVBAR (primary + sub header)
+   Matches the shared site navbar (navbar.css / responsive.css):
+   20px each side on desktop, 12px on tablet & mobile.
+   ========================================================================== */
+:root {
+  --srf-nav-side: 20px;
+}
+
+:root:root .srf-site-header .srf-container {
+  padding-inline: var(--srf-nav-side) !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1120px) {
+  :root:root .srf-site-header .srf-container {
+    padding-inline: 12px !important;
+  }
+}
