@@ -1,0 +1,298 @@
+/* ==========================================================================
+   ShiprocketX Terms & Conditions Full-Screen Stylesheet
+   - Sticky navbar while scrolling down
+   - Occupies 100% of the screen width across all viewports
+   - Uses clamp() consistently so spacing stays identical when minimizing/maximizing
+   ========================================================================== */
+
+:root {
+  --sr-nav-purple: #735ae5;
+  --sr-nav-purple-dark: #5e44d4;
+  --sr-nav-scroll-bg: #fffc;
+  --sr-nav-text: #1e1b38;
+  --sr-nav-muted: #6c6988;
+  --sr-nav-border: #ececf4;
+  --sr-nav-hover-bg: #f6f4ff;
+  --sr-nav-vas-bg: #f5f5f9;
+  --sr-nav-max-width: min(1900px, 100%);
+  --sr-nav-side-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+  --srx-navy: #0b0757;
+  --srx-text: #1c1d2c;
+  --srx-muted: #575757;
+  --srx-border: #e5e7f2;
+
+  /* Fluid typography via clamp() */
+  --fs-xs: clamp(0.74rem, 0.2vw + 0.7rem, 0.88rem);
+  --fs-sm: clamp(0.85rem, 0.25vw + 0.8rem, 1rem);
+  --fs-base: clamp(0.95rem, 0.35vw + 0.88rem, 1.1rem);
+  --fs-md: clamp(1.05rem, 0.45vw + 0.95rem, 1.25rem);
+  --fs-lg: clamp(1.25rem, 0.85vw + 1.05rem, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.5vw + 1.2rem, 2.5rem);
+  --fs-hero: clamp(2.1rem, 2.9vw + 1.25rem, 3.65rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.srx-tc-page {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "TWKLausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--srx-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.srx-tc-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.srx-tc-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.sra-inner {
+  width: 100%;
+  max-width: var(--sr-nav-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sr-nav-side-pad);
+}
+
+.srx-tc-purple-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 13px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.srx-tc-purple-btn:hover {
+  background-color: var(--sr-nav-purple-dark);
+}
+
+/* ==========================================================================
+   1. STICKY PRIMARY TOP NAVBAR & SRX SUB-NAVBAR
+   ========================================================================== */
+
+.srx-tc-subbar {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--srx-border);
+  padding-block: clamp(8px, 0.9vw, 12px);
+}
+
+.srx-tc-subbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.srx-tc-subbar__brand img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.srx-tc-subbar__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  flex-wrap: wrap;
+}
+
+.srx-tc-subbar__nav a,
+.srx-tc-subbar__dropdown > button {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--sr-nav-text);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.srx-tc-subbar__dropdown {
+  position: relative;
+}
+
+.srx-tc-subbar__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 260px;
+  background: #ffffff;
+  border: 1px solid var(--srx-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(18, 16, 48, 0.12);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 900;
+}
+
+.srx-tc-subbar__menu a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: var(--fs-xs);
+  color: var(--sr-nav-text);
+  text-decoration: none;
+}
+
+.srx-tc-subbar__menu a:hover,
+.srx-tc-subbar__menu a.is-current {
+  background: #f4f3fc;
+  color: var(--sr-nav-purple);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. HERO & TERMS BODY
+   ========================================================================== */
+.srx-tc-hero {
+  width: 100%;
+  background: linear-gradient(244deg, #fde6cd 0%, #ebebff 55%, #e6f0ff 100%);
+  padding-block: clamp(48px, 5.5vw, 84px);
+}
+
+.srx-tc-hero h1 {
+  margin: 0 0 22px;
+  font-size: var(--fs-hero);
+  line-height: 1.14;
+  color: #141413;
+  letter-spacing: -0.02em;
+}
+
+.srx-tc-body {
+  width: 100%;
+  padding-block: clamp(44px, 5vw, 76px);
+  color: #000000;
+}
+
+.srx-tc-body__inner {
+  max-width: 1120px;
+}
+
+.srx-tc-body h2 {
+  margin: 0 0 28px;
+  font-size: var(--fs-xl);
+  color: var(--srx-navy);
+}
+
+.srx-tc-block {
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.srx-tc-block h3 {
+  margin: 0 0 14px;
+  font-size: var(--fs-lg);
+  color: var(--srx-navy);
+}
+
+.srx-tc-subhead {
+  margin: 24px 0 10px;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--srx-navy);
+}
+
+.srx-tc-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  color: #141413;
+}
+
+.srx-tc-mt-md {
+  margin-top: 16px;
+}
+
+.srx-tc-table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.srx-tc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  background: #ffffff;
+}
+
+.srx-tc-table th {
+  background: #f4f4f6;
+  color: var(--srx-navy);
+  font-weight: 700;
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid #e2e4ef;
+}
+
+.srx-tc-table td {
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 1px solid #ebebeb;
+  color: #141413;
+}
+
+.srx-tc-cat-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.srx-tc-cat-cell img {
+  max-width: 100px;
+  height: auto;
+  display: block;
+}
+
+.srx-tc-download {
+  margin-top: 36px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. FOOTER
+   ========================================================================== */
+
+/* Responsive Breakpoints */
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 768px) {
+  .srx-tc-subbar__menu { min-width:0 !important; }
+}

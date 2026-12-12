@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Shiprocket Home Pickup Courier Services Full-Screen Stylesheet
+   - Sticky navbar while scrolling down
+   - Occupies 100% of the screen width across all viewports
+   - Uses clamp() consistently so spacing stays identical when minimizing/maximizing
+   ========================================================================== */
+
+:root {
+  --sr-nav-purple: #735ae5;
+  --sr-nav-purple-dark: #5e44d4;
+  --sr-nav-scroll-bg: #fffc;
+  --sr-nav-text: #1e1b38;
+  --sr-nav-muted: #6c6988;
+  --sr-nav-border: #ececf4;
+  --sr-nav-hover-bg: #f6f4ff;
+  --sr-nav-vas-bg: #f5f5f9;
+  --sr-nav-max-width: min(1900px, 100%);
+  --sr-nav-side-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+  --srhp-navy: #0b0757;
+  --srhp-text: #1c1d2c;
+  --srhp-muted: #575757;
+  --srhp-border: #e5e7f2;
+
+  /* Fluid typography via clamp() */
+  --fs-xs: clamp(0.74rem, 0.2vw + 0.7rem, 0.88rem);
+  --fs-sm: clamp(0.85rem, 0.25vw + 0.8rem, 1rem);
+  --fs-base: clamp(0.95rem, 0.35vw + 0.88rem, 1.1rem);
+  --fs-md: clamp(1.05rem, 0.45vw + 0.95rem, 1.25rem);
+  --fs-lg: clamp(1.25rem, 0.85vw + 1.05rem, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.5vw + 1.2rem, 2.5rem);
+  --fs-hero: clamp(2.1rem, 2.9vw + 1.25rem, 3.65rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.srhp-page {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "TWKLausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--srhp-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.srhp-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.srhp-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.srhp-inner {
+  width: 100%;
+  max-width: var(--sr-nav-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sr-nav-side-pad);
+}
+
+.srhp-grad-text {
+  background: linear-gradient(99deg, #ffc465 0%, #5338ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.srhp-blue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.srhp-blue-btn:hover {
+  background-color: var(--sr-nav-purple-dark);
+}
+
+/* ==========================================================================
+   1. STICKY PRIMARY TOP NAVBAR
+   ========================================================================== */
+
+/* ==========================================================================
+   2. HERO, REACH MAP, FEATURES GRID, ARTICLES, FAQS & CTA BANNER
+   ========================================================================== */
+.srhp-hero {
+  width: 100%;
+  background: linear-gradient(244deg, #fde6cd 0%, #ebf3ff 100%);
+  padding-block: clamp(44px, 5vw, 76px);
+}
+
+.srhp-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+
+.srhp-hero__copy h1 {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  font-size: var(--fs-hero);
+  line-height: 1.14;
+  color: var(--srhp-navy);
+  letter-spacing: -0.02em;
+}
+
+.srhp-hero__copy p {
+  margin: 0 0 clamp(22px, 2.4vw, 30px);
+  font-size: var(--fs-md);
+  color: var(--srhp-muted);
+}
+
+.srhp-hero__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.srhp-reach,
+.srhp-features,
+.srhp-articles,
+.srhp-faqs {
+  width: 100%;
+  padding-block: clamp(44px, 5vw, 72px);
+}
+
+.srhp-reach__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 48px);
+}
+
+.srhp-reach__copy h2 {
+  margin: 0 0 14px;
+  font-size: var(--fs-xl);
+  color: var(--srhp-navy);
+}
+
+.srhp-reach__copy p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--srhp-muted);
+}
+
+.srhp-reach__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.srhp-features {
+  background-color: #f6fafe;
+}
+
+.srhp-features__head {
+  margin-bottom: clamp(24px, 2.8vw, 36px);
+}
+
+.srhp-features__head h2 {
+  margin: 0 0 8px;
+  font-size: var(--fs-xl);
+  color: var(--srhp-navy);
+}
+
+.srhp-features__head p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--srhp-muted);
+}
+
+.srhp-features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 26px);
+}
+
+.srhp-feat-card {
+  background: #fafcfe;
+  border: 1px solid #7bd5f1;
+  border-radius: 21px;
+  padding: clamp(20px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.srhp-feat-card__icon img {
+  max-height: 52px;
+  width: auto;
+  display: block;
+}
+
+.srhp-feat-card h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--srhp-navy);
+}
+
+.srhp-feat-card p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--srhp-muted);
+}
+
+.srhp-feat-card a {
+  color: var(--sr-nav-purple);
+  font-weight: 600;
+}
+
+.srhp-articles h2,
+.srhp-faqs h2 {
+  margin: 0 0 clamp(20px, 2.2vw, 28px);
+  font-size: var(--fs-xl);
+  color: var(--srhp-navy);
+}
+
+.srhp-articles__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.srhp-article-card {
+  background: #f5fafa;
+  border: 1px solid var(--srhp-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.srhp-article-card__img img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.srhp-article-card__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.srhp-article-card__body h4 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.srhp-article-card__body h4 a {
+  color: var(--srhp-navy);
+  text-decoration: none;
+}
+
+.srhp-article-card__body p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--srhp-muted);
+}
+
+.srhp-article-link {
+  margin-top: auto;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--sr-nav-purple);
+  text-decoration: none;
+}
+
+.srhp-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.srhp-faq-item {
+  background: #f8f9fd;
+  border: 1px solid var(--srhp-border);
+  border-radius: 12px;
+  padding: clamp(16px, 1.8vw, 22px);
+}
+
+.srhp-faq-item strong {
+  display: block;
+  font-size: var(--fs-md);
+  color: var(--srhp-navy);
+  margin-bottom: 6px;
+}
+
+.srhp-faq-item p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--srhp-muted);
+}
+
+.srhp-faq-item a {
+  color: var(--sr-nav-purple);
+  font-weight: 600;
+}
+
+.srhp-cta {
+  width: 100%;
+  padding-block: clamp(28px, 3.5vw, 48px);
+}
+
+.srhp-cta__box {
+  background: linear-gradient(105deg, #1d113e 0%, #311b69 100%);
+  border-radius: 22px;
+  padding: clamp(32px, 4vw, 48px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.srhp-cta__copy h2 {
+  margin: 0 0 10px;
+  font-size: var(--fs-xl);
+  color: #ffffff;
+}
+
+.srhp-cta__copy p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: #e3e1f7;
+}
+
+.srhp-white-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--srhp-navy);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   3. FOOTER
+   ========================================================================== */
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+
+  .srhp-features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .srhp-hero__grid,
+  .srhp-reach__grid,
+  .srhp-features__grid,
+  .srhp-articles__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 900px) {
+  .srhp-features__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 820px) {
+  .srhp-hero__grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 600px) {
+  .srhp-features__grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 520px) {
+  .srhp-reach__grid { grid-template-columns:minmax(0,1fr) !important; }
+  .srhp-articles__grid { grid-template-columns:minmax(0,1fr) !important; }
+}

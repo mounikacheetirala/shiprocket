@@ -1,0 +1,623 @@
+/* ==========================================================================
+   SHIPROCKET PRICING - REACT STYLESHEET
+   Design Rule:
+   1. Full-screen layout matching Cargo Shipping (--sr-full-max: min(1900px, 100%)).
+   2. Fixed layout spacing, gutters, padding, gaps, heights, & multi-column
+      structure stay IDENTICAL even when minimized to 50% screen width.
+   3. ONLY the text shrinks and grows smoothly via clamp() when resizing.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --sr-full-max: min(1900px, 100%);
+  --sr-gutter: 32px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #141413;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.srp-site {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.srp-container {
+  width: 100%;
+  max-width: var(--sr-full-max);
+  margin: 0 auto;
+  padding-inline: var(--sr-gutter);
+}
+
+/* ==========================================================================
+   FLUID TYPOGRAPHY SYSTEM (ONLY TEXT SHRINKS & GROWS ON RESIZE)
+   ========================================================================== */
+.srp-fluid-h1 {
+  font-size: clamp(24px, 3.2vw, 52px);
+  line-height: 1.2;
+}
+
+.srp-fluid-h2 {
+  font-size: clamp(20px, 2.8vw, 46px);
+  line-height: 1.22;
+}
+
+.srp-fluid-h3 {
+  font-size: clamp(14px, 1.5vw, 24px);
+  line-height: 1.3;
+}
+
+.srp-fluid-h4 {
+  font-size: clamp(13px, 1.25vw, 20px);
+  line-height: 1.35;
+}
+
+.srp-fluid-price {
+  font-size: clamp(18px, 1.9vw, 30px);
+  line-height: 1.2;
+}
+
+.srp-fluid-body-lg {
+  font-size: clamp(12px, 1.15vw, 18px);
+  line-height: 1.6;
+}
+
+.srp-fluid-body {
+  font-size: clamp(11px, 1vw, 16px);
+  line-height: 1.6;
+}
+
+.srp-fluid-btn {
+  font-size: clamp(11.5px, 1.1vw, 17px);
+}
+
+.srp-fluid-sm-bold {
+  font-size: clamp(10.5px, 0.92vw, 15px);
+}
+
+.srp-fluid-sm {
+  font-size: clamp(10px, 0.9vw, 15px);
+}
+
+.srp-fluid-xs {
+  font-size: clamp(9px, 0.78vw, 13px);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+
+/* ==========================================================================
+   PRICING PLANS HERO SECTION (4-Column Grid Fixed Even at 50% Screen Width)
+   ========================================================================== */
+.srp-pricing-section {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top;
+  margin-top: -76px;
+  padding-top: 132px;
+  padding-bottom: 96px;
+}
+
+.srp-hero-heading {
+  text-align: center;
+  color: #141413;
+  font-weight: 700;
+  margin: 0 0 56px;
+}
+
+.srp-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.srp-plan-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.srp-plan-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 22px;
+  text-align: left;
+  position: relative;
+  box-shadow: 0 12px 40px 0 rgba(25, 33, 61, 0.05);
+  border: 1px solid #f1f2f9;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Recommended Outer Gradient Wrapper */
+.srp-recommended-wrap {
+  position: relative;
+  border-radius: 24px;
+  padding: 32px 5px 5px;
+  border: 1px solid #d2ceff;
+  background: linear-gradient(164.22deg, #4a3aff -0.85%, #897fff 63.87%);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.srp-recommended-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.srp-plan-card.is-recommended {
+  flex-grow: 1;
+  height: 100%;
+}
+
+.srp-plan-name {
+  margin: 0;
+  color: #141413;
+  font-weight: 600;
+}
+
+.srp-plan-price {
+  margin: 0;
+  color: #735ae5;
+  font-weight: 700;
+}
+
+.srp-plan-price span {
+  color: #735ae5;
+  font-weight: 500;
+}
+
+.srp-avg-box {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 238, 165, 0.4) 0%,
+    rgba(255, 238, 165, 0.1) 48.56%,
+    rgba(240, 255, 227, 0.4) 100%
+  );
+  padding: 10px 12px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+}
+
+.srp-avg-box strong {
+  color: #141413;
+}
+
+.srp-plan-desc {
+  margin: 0;
+  color: #4b5563;
+}
+
+.srp-rate-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #735ae5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.srp-rate-card-link:hover {
+  text-decoration: underline;
+}
+
+.srp-arrow-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.srp-blue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 24px;
+  background: #735ae5;
+  color: #ffffff;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+  transition: background-color 0.2s ease;
+}
+
+.srp-blue-btn:hover {
+  background: #5c43d4;
+}
+
+/* Feature Checklist Below Each Pricing Card */
+.srp-feature-row {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 218px;
+}
+
+.srp-feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.srp-feature-list li {
+  position: relative;
+  padding-left: 28px;
+  color: #1f2937;
+}
+
+.srp-feature-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  background: url(https://sr-website-01.shiprocket.in/sr-website/Check%20circle-kBtICN.svg)
+    no-repeat center / contain;
+}
+
+.srp-note-box {
+  margin-top: auto;
+  padding: 10px 12px 10px 32px;
+  border-radius: 10px;
+  position: relative;
+  background: linear-gradient(270deg, #ffffff 3.62%, #f2efff 100%);
+  border: 1px solid #e7e1ff;
+  color: #374151;
+}
+
+.srp-note-box::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 16px;
+  height: 16px;
+  background: url(https://sr-website-01.shiprocket.in/sr-website/bucket-ukPMJu.svg) no-repeat
+    center / contain;
+}
+
+/* ==========================================================================
+   SUPERIOR FEATURES CAROUSEL SECTION (3-Column Grid)
+   ========================================================================== */
+.srp-section {
+  padding: 88px 0;
+}
+
+.srp-superior-section {
+  background: #f8f9fc;
+}
+
+.srp-superior-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.srp-section-title {
+  margin: 0;
+  color: #141413;
+  font-weight: 700;
+}
+
+.srp-slider-arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.srp-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #141413;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.srp-arrow-btn:hover:not(:disabled) {
+  background: #735ae5;
+  color: #ffffff;
+  border-color: #735ae5;
+}
+
+.srp-arrow-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.srp-superior-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.srp-superior-card {
+  background: #ffffff;
+  border: 1px solid #eef0f6;
+  border-radius: 20px;
+  padding: 28px;
+  height: 410px;
+  display: flex;
+  flex-direction: column;
+}
+
+.srp-superior-title {
+  margin: 0 0 10px;
+  color: #141413;
+}
+
+.srp-superior-desc {
+  margin: 0 0 16px;
+  color: #4b5563;
+}
+
+.srp-learn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #735ae5;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.srp-learn-link:hover {
+  text-decoration: underline;
+}
+
+.srp-superior-img {
+  margin-top: auto;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.srp-superior-img img {
+  max-height: 200px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.srp-slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.srp-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 99px;
+  border: none;
+  background: #d1d5db;
+  cursor: pointer;
+  padding: 0;
+}
+
+.srp-dot.is-active {
+  background: #735ae5;
+  width: 36px;
+}
+
+/* ==========================================================================
+   ESSENTIAL FEATURES GRID (3-Column Grid)
+   ========================================================================== */
+.srp-essentials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.srp-cta-inline {
+  width: auto;
+  padding: 13px 28px;
+  margin-top: 0;
+}
+
+.srp-essentials-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 32px;
+}
+
+.srp-essential-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.srp-essential-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.srp-essential-icon img {
+  max-width: 48px;
+  max-height: 48px;
+}
+
+.srp-essential-title {
+  margin: 0;
+  color: #141413;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   GET STARTED FOR FREE CTA BANNER
+   ========================================================================== */
+.srp-cta-section {
+  padding-bottom: 80px;
+}
+
+.srp-cta-box {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #ffeea5 0%,
+    rgba(255, 238, 165, 0.25) 48.56%,
+    #f0ffe3 100%
+  );
+  padding: 48px 60px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.srp-cta-box::before {
+  content: '';
+  background: url(https://sr-website-01.shiprocket.in/sr-website/box-img-l3Tmi5.webp) no-repeat
+    center / contain;
+  width: 65px;
+  height: 58px;
+  position: absolute;
+  right: 36px;
+  bottom: 48px;
+}
+
+.srp-cta-title {
+  margin: 0 0 12px;
+  color: #141413;
+  font-weight: 700;
+}
+
+.srp-cta-subtitle {
+  margin: 0 0 28px;
+  color: #374151;
+}
+
+.srp-cta-btn {
+  width: auto;
+  padding: 14px 32px;
+}
+
+/* ==========================================================================
+   FAQ SECTION
+   ========================================================================== */
+.srp-faq-section {
+  background: #f8f9fc;
+}
+
+.srp-mb-36 {
+  margin-bottom: 36px;
+}
+
+.srp-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.srp-faq-item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.srp-faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  color: #141413;
+}
+
+.srp-faq-toggle {
+  font-size: 22px;
+  color: #735ae5;
+  font-weight: 600;
+}
+
+.srp-faq-answer {
+  margin: 14px 0 0;
+  color: #4b5563;
+}
+
+.srp-faq-answer a {
+  color: #735ae5;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   FOOTER (Fixed 5-Column Grid)
+   ========================================================================== */
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 1024px) {
+  .srp-plans-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 900px) {
+  .srp-superior-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .srp-essentials-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 768px) {
+  .srp-pricing-section { padding-top:clamp(20px,7vw,132px) !important; }
+  .srp-pricing-section { padding-bottom:clamp(20px,7vw,96px) !important; }
+  .srp-section { padding:clamp(20px,7vw,88px) 0 !important; }
+  .srp-cta-section { padding-bottom:clamp(20px,7vw,80px) !important; }
+  .srp-cta-box { padding:clamp(20px,7vw,48px) clamp(20px,7vw,60px) !important; }
+}
+@media (max-width: 600px) {
+  .srp-superior-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .srp-essentials-grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 480px) {
+  .srp-plans-grid { grid-template-columns:minmax(0,1fr) !important; }
+}

@@ -1,0 +1,132 @@
+.compact-footer {
+  --sr-full-max: min(1900px, 100%);
+  --sr-gutter: 32px;
+  box-sizing: border-box;
+}
+
+.compact-footer .compact-container {
+  width: 100%;
+  max-width: var(--sr-full-max);
+  margin: 0 auto;
+  padding-inline: var(--sr-gutter);
+}
+
+.compact-footer .compact-fluid-xs {
+  font-size: clamp(9px, 0.78vw, 13px);
+}
+
+.compact-footer .compact-fluid-footer-head {
+  font-size: clamp(11px, 1vw, 16px);
+}
+
+.compact-footer .compact-fluid-footer-link {
+  font-size: clamp(9.5px, 0.85vw, 14px);
+}
+
+.compact-footer .compact-mb-24 {
+  margin-bottom: 24px;
+}
+.compact-footer {
+  background: #010103;
+  color: #d1d5db;
+  padding: 72px 0 32px;
+}
+
+.compact-footer .compact-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.compact-footer .compact-footer-logo {
+  width: 148px;
+  height: auto;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.compact-footer .compact-social-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+}
+
+.compact-footer .compact-social-list img {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.compact-footer .compact-footer-heading {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.compact-footer .compact-contact-row {
+  margin: 0 0 12px;
+}
+
+.compact-footer .compact-contact-row a,
+.compact-footer .compact-footer-links a {
+  color: #d1d5db;
+  text-decoration: none;
+}
+
+.compact-footer .compact-contact-row a:hover,
+.compact-footer .compact-footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.compact-footer .compact-app-badges {
+  margin-top: 20px;
+}
+
+.compact-footer .compact-badge-row {
+  display: flex;
+  gap: 10px;
+}
+
+.compact-footer .compact-badge-row img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.compact-footer .compact-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compact-footer .compact-copyright-row {
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.compact-footer .compact-copyright-row p {
+  margin: 0;
+}
+
+.compact-footer .compact-legal-links {
+  display: flex;
+  gap: 24px;
+}
+
+.compact-footer .compact-legal-links a {
+  color: #d1d5db;
+  text-decoration: none;
+}

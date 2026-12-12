@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Shiprocket X Archives Full-Screen Stylesheet
+   - Sticky navbar while scrolling down
+   - Occupies 100% of the screen width across all viewports
+   - Uses clamp() consistently so spacing stays identical when minimizing/maximizing
+   ========================================================================== */
+
+:root {
+  --sr-nav-purple: #735ae5;
+  --sr-nav-purple-dark: #5e44d4;
+  --sr-nav-scroll-bg: #fffc;
+  --sr-nav-text: #1e1b38;
+  --sr-nav-muted: #6c6988;
+  --sr-nav-border: #ececf4;
+  --sr-nav-hover-bg: #f6f4ff;
+  --sr-nav-vas-bg: #f5f5f9;
+  --sr-nav-max-width: min(1900px, 100%);
+  --sr-nav-side-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+  --srxa-navy: #0b0757;
+  --srxa-text: #1c1d2c;
+  --srxa-muted: #575757;
+  --srxa-border: #e5e7f2;
+
+  /* Fluid typography via clamp() */
+  --fs-xs: clamp(0.74rem, 0.2vw + 0.7rem, 0.88rem);
+  --fs-sm: clamp(0.85rem, 0.25vw + 0.8rem, 1rem);
+  --fs-base: clamp(0.95rem, 0.35vw + 0.88rem, 1.1rem);
+  --fs-md: clamp(1.05rem, 0.45vw + 0.95rem, 1.25rem);
+  --fs-lg: clamp(1.25rem, 0.85vw + 1.05rem, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.5vw + 1.2rem, 2.5rem);
+  --fs-hero: clamp(2.1rem, 2.9vw + 1.25rem, 3.65rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.srxa-page {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "TWKLausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--srxa-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.srxa-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.srxa-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.sra-inner {
+  width: 100%;
+  max-width: var(--sr-nav-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sr-nav-side-pad);
+}
+
+/* Top Promo Strip */
+.srxa-top-strip {
+  width: 100%;
+  background: linear-gradient(90deg, #ffe8cf 0%, #e7e4ff 100%);
+  border-bottom: 1px solid rgba(11, 7, 87, 0.08);
+  padding-block: 8px;
+  font-size: var(--fs-xs);
+  color: #141413;
+}
+
+.srxa-top-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.srxa-top-strip__inner p {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.srxa-top-strip__inner img {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+}
+
+.srxa-top-strip__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.srxa-top-strip__cta a {
+  background: #ffffff;
+  color: var(--srxa-navy);
+  border: 1px solid var(--srxa-navy);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   1. STICKY PRIMARY TOP NAVBAR
+   ========================================================================== */
+
+/* ==========================================================================
+   2. ARCHIVE BANNER, POSTS GRID, SIDEBAR & NEWSLETTER
+   ========================================================================== */
+.srxa-banner {
+  width: 100%;
+  background: linear-gradient(244deg, #fde6cd 0%, #ebf3ff 100%);
+  padding-block: clamp(38px, 4.5vw, 64px);
+}
+
+.srxa-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.srxa-banner__inner h1 {
+  margin: 0;
+  font-size: var(--fs-hero);
+  line-height: 1.15;
+  color: #141413;
+}
+
+.srxa-pill-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--srxa-border);
+  border-radius: 999px;
+  padding: 6px 10px 6px 18px;
+  box-shadow: 0 6px 20px rgba(18, 16, 48, 0.06);
+  position: relative;
+}
+
+.srxa-search-form input {
+  border: none;
+  outline: none;
+  font-size: var(--fs-sm);
+  color: #141413;
+  min-width: 190px;
+  background: transparent;
+}
+
+.srxa-cat-picker {
+  position: relative;
+}
+
+.srxa-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f4f3fc;
+  color: var(--sr-nav-purple);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.srxa-cat-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid var(--srxa-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(18, 16, 48, 0.14);
+  padding: 10px;
+  z-index: 500;
+}
+
+.srxa-cat-find {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--srxa-border);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: var(--fs-xs);
+  margin-bottom: 8px;
+}
+
+.srxa-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.srxa-cat-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: var(--fs-xs);
+  color: #141413;
+  text-decoration: none;
+}
+
+.srxa-cat-opt:hover,
+.srxa-cat-opt.is-current {
+  background: #f4f3fc;
+  color: var(--sr-nav-purple);
+  font-weight: 700;
+}
+
+.srxa-cat-opt small {
+  color: var(--srxa-muted);
+}
+
+.srxa-cat-empty {
+  margin: 8px 0;
+  font-size: var(--fs-xs);
+  color: var(--srxa-muted);
+  text-align: center;
+}
+
+.srxa-content {
+  width: 100%;
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.srxa-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: var(--srxa-muted);
+  margin-bottom: 24px;
+}
+
+.srxa-breadcrumbs a {
+  color: #141413;
+  text-decoration: none;
+}
+
+.srxa-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 24vw, 340px);
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+.srxa-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.srxa-post-card {
+  background: #ffffff;
+  border: 1px solid var(--srxa-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.srxa-post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(18, 16, 48, 0.08);
+}
+
+.srxa-post-card__img img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.srxa-post-card__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.srxa-post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: var(--srxa-muted);
+}
+
+.srxa-post-cat {
+  background: #efeaff;
+  color: var(--sr-nav-purple);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.srxa-post-card__body h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.35;
+}
+
+.srxa-post-card__body h3 a {
+  color: var(--srxa-navy);
+  text-decoration: none;
+}
+
+.srxa-post-link {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--sr-nav-purple);
+  text-decoration: none;
+}
+
+.srxa-post-author {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--srxa-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.srxa-post-author img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.srxa-author-name,
+.srxa-author-meta {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--srxa-muted);
+}
+
+.srxa-author-name {
+  font-weight: 700;
+  color: #141413;
+}
+
+.srxa-pagination {
+  margin-top: 32px;
+}
+
+.srxa-pagination ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.srxa-pagination li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--srxa-border);
+  background: #ffffff;
+  color: #141413;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.srxa-pagination li.active a {
+  background: var(--sr-nav-purple);
+  border-color: var(--sr-nav-purple);
+  color: #ffffff;
+}
+
+.srxa-pagination li.dots {
+  color: var(--srxa-muted);
+  padding: 0 4px;
+}
+
+.srxa-sidebar {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.srxa-side-banner img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+.srxa-side-socials {
+  background: #f8f9fd;
+  border: 1px solid var(--srxa-border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.srxa-side-socials p {
+  margin: 0 0 10px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: #141413;
+}
+
+.srxa-side-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.srxa-side-icons img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.srxa-newsletter {
+  width: 100%;
+  padding-block: clamp(32px, 4vw, 56px);
+  background: #f7fafe;
+}
+
+.srxa-newsletter__box {
+  background: #ffffff;
+  border: 1px solid var(--srxa-border);
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 40px);
+  text-align: center;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.srxa-newsletter__box h3 {
+  margin: 0 0 8px;
+  font-size: var(--fs-xl);
+  color: var(--srxa-navy);
+}
+
+.srxa-newsletter__box p {
+  margin: 0 0 20px;
+  font-size: var(--fs-sm);
+  color: var(--srxa-muted);
+}
+
+.srxa-newsletter__form {
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  margin-inline: auto;
+  flex-wrap: wrap;
+}
+
+.srxa-newsletter__form input {
+  flex: 1 1 240px;
+  height: 44px;
+  border: 1px solid #d3d3d3;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: var(--fs-sm);
+}
+
+.srxa-newsletter__form button {
+  height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.srxa-newsletter__msg {
+  margin-top: 12px !important;
+  color: var(--sr-nav-purple) !important;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3. FOOTER
+   ========================================================================== */
+
+/* Responsive Breakpoints */
+
+@media (max-width: 767px) {
+  .srxa-layout,
+  .srxa-posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .srxa-sidebar {
+    position: static;
+  }
+}
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 820px) {
+  .srxa-layout { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 520px) {
+  .srxa-posts-grid { grid-template-columns:minmax(0,1fr) !important; }
+}

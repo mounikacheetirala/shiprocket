@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Shiprocket Podcasts Full-Screen Stylesheet
+   - Sticky navbar while scrolling down
+   - Occupies 100% of the screen width across all viewports
+   - Uses clamp() consistently so spacing stays identical when minimizing/maximizing
+   ========================================================================== */
+
+:root {
+  --sr-nav-purple: #735ae5;
+  --sr-nav-purple-dark: #5e44d4;
+  --sr-nav-scroll-bg: #fffc;
+  --sr-nav-text: #1e1b38;
+  --sr-nav-muted: #6c6988;
+  --sr-nav-border: #ececf4;
+  --sr-nav-hover-bg: #f6f4ff;
+  --sr-nav-vas-bg: #f5f5f9;
+  --sr-nav-max-width: min(1900px, 100%);
+  --sr-nav-side-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+  --srpo-navy: #0b0757;
+  --srpo-text: #1c1d2c;
+  --srpo-muted: #575757;
+  --srpo-border: #e5e7f2;
+
+  /* Fluid typography via clamp() */
+  --fs-xs: clamp(0.74rem, 0.2vw + 0.7rem, 0.88rem);
+  --fs-sm: clamp(0.85rem, 0.25vw + 0.8rem, 1rem);
+  --fs-base: clamp(0.95rem, 0.35vw + 0.88rem, 1.1rem);
+  --fs-md: clamp(1.05rem, 0.45vw + 0.95rem, 1.25rem);
+  --fs-lg: clamp(1.25rem, 0.85vw + 1.05rem, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.5vw + 1.2rem, 2.5rem);
+  --fs-hero: clamp(2.1rem, 2.9vw + 1.25rem, 3.65rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.srpo-page {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "TWKLausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--srpo-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.srpo-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.srpo-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.srpo-inner {
+  width: 100%;
+  max-width: var(--sr-nav-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sr-nav-side-pad);
+}
+
+/* ==========================================================================
+   1. TOP PROMO STRIP & STICKY PRIMARY TOP NAVBAR
+   ========================================================================== */
+.srpo-top-strip {
+  width: 100%;
+  background: linear-gradient(90deg, #eef2ff 0%, #fff4e8 100%);
+  border-bottom: 1px solid rgba(11, 7, 87, 0.08);
+  padding-block: clamp(8px, 1vw, 12px);
+}
+
+.srpo-top-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.5vw, 18px);
+}
+
+.srpo-top-strip__text {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  color: var(--srpo-navy);
+}
+
+.srpo-speaker-icon {
+  width: 24px;
+  height: auto;
+  margin-right: 6px;
+}
+
+.srpo-top-strip__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.srpo-tc {
+  font-size: var(--fs-xs);
+  color: var(--srpo-muted);
+}
+
+.srpo-top-strip__link {
+  background-color: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   2. PODCASTS HERO & EPISODES PLAYER
+   ========================================================================== */
+.srpo-hero {
+  width: 100%;
+  background: linear-gradient(244deg, #fde6cd 0%, #ebf3ff 100%);
+  padding-block: clamp(44px, 5vw, 76px);
+}
+
+.srpo-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+
+.srpo-hero__copy h1 {
+  margin: 0 0 12px;
+  font-size: var(--fs-hero);
+  line-height: 1.14;
+  color: var(--srpo-navy);
+  letter-spacing: -0.02em;
+}
+
+.srpo-listen-label {
+  margin: 0 0 14px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--srpo-muted);
+}
+
+.srpo-spotify-row img {
+  max-width: 160px;
+  height: auto;
+  display: block;
+}
+
+.srpo-hero__media img {
+  max-width: 460px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+.srpo-episodes-sec {
+  width: 100%;
+  padding-block: clamp(48px, 5.5vw, 80px);
+}
+
+.srpo-episodes__grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.42fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.srpo-player-col {
+  position: sticky;
+  top: 90px;
+}
+
+.srpo-logo-box-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.srpo-audio-banner {
+  width: min(300px, 100%);
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  box-shadow: 0 7px 29px rgba(100, 100, 111, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.srpo-audio-banner img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.srpo-player-box {
+  margin-top: 24px;
+}
+
+.srpo-audio-el {
+  width: 100%;
+}
+
+.srpo-active-title {
+  margin: 10px 0 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--srpo-navy);
+}
+
+.srpo-list-col h3 {
+  margin: 0 0 24px;
+  font-size: var(--fs-xl);
+  color: var(--srpo-navy);
+  letter-spacing: 0.04em;
+}
+
+.srpo-episodes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.srpo-episode-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  padding-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.srpo-episode-item:hover,
+.srpo-episode-item.is-selected {
+  transform: translateX(4px);
+  border-bottom-color: var(--sr-nav-purple);
+}
+
+.srpo-play-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #efeaff;
+  color: var(--sr-nav-purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.srpo-episode-item.is-selected .srpo-play-badge {
+  background: var(--sr-nav-purple);
+  color: #ffffff;
+}
+
+.srpo-episode-body h4 {
+  margin: 0 0 8px;
+  font-size: var(--fs-md);
+  color: var(--srpo-navy);
+}
+
+.srpo-episode-body p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--srpo-muted);
+}
+
+/* ==========================================================================
+   3. FOOTER
+   ========================================================================== */
+
+/* Responsive Breakpoints */
+
+@media (max-width: 767px) {
+  .srpo-hero__grid,
+  .srpo-episodes__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .srpo-player-col {
+    position: static;
+  }
+}
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 820px) {
+  .srpo-hero__grid { grid-template-columns:minmax(0,1fr) !important; }
+  .srpo-episodes__grid { grid-template-columns:minmax(0,1fr) !important; }
+}

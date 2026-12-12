@@ -1,0 +1,432 @@
+/* ==========================================================================
+   Shiprocket Free eCommerce Tools Full-Screen Stylesheet
+   - Sticky navbar across all pages
+   - Occupies 100% of the screen width across all viewports
+   - Uses clamp() consistently so spacing stays identical when minimizing/maximizing
+   ========================================================================== */
+
+:root {
+  --sr-nav-purple: #735ae5;
+  --sr-nav-purple-dark: #5e44d4;
+  --sr-nav-scroll-bg: #fffc;
+  --sr-nav-text: #1e1b38;
+  --sr-nav-muted: #6c6988;
+  --sr-nav-border: #ececf4;
+  --sr-nav-hover-bg: #f6f4ff;
+  --sr-nav-vas-bg: #f5f5f9;
+  --sr-nav-max-width: min(1900px, 100%);
+  --sr-nav-side-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+  --ft-navy: #0b0757;
+  --ft-text: #1c1d2c;
+  --ft-muted: #575757;
+  --ft-border: #e5e7f2;
+
+  /* Fluid typography via clamp() */
+  --fs-xs: clamp(0.74rem, 0.2vw + 0.7rem, 0.88rem);
+  --fs-sm: clamp(0.85rem, 0.25vw + 0.8rem, 1rem);
+  --fs-base: clamp(0.95rem, 0.35vw + 0.88rem, 1.1rem);
+  --fs-md: clamp(1.05rem, 0.45vw + 0.95rem, 1.25rem);
+  --fs-lg: clamp(1.25rem, 0.85vw + 1.05rem, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.5vw + 1.2rem, 2.5rem);
+  --fs-hero: clamp(2.1rem, 2.9vw + 1.25rem, 3.65rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.ft-page {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "TWKLausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--ft-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ft-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.ft-inner {
+  width: 100%;
+  max-width: var(--sr-nav-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sr-nav-side-pad);
+}
+
+.ft-grad-text {
+  background: linear-gradient(90deg, #0b63f6 0%, #00c48c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ft-blue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ft-blue-btn:hover {
+  background-color: var(--sr-nav-purple-dark);
+}
+
+/* ==========================================================================
+   1. STICKY PRIMARY TOP NAVBAR
+   ========================================================================== */
+
+/* ==========================================================================
+   2. HERO & 17-TOOL GRID
+   ========================================================================== */
+.ft-hero {
+  width: 100%;
+  background: linear-gradient(244deg, #fde6cd 0%, #ebf3ff 55%, #edfff2 100%);
+  padding-block: clamp(44px, 5vw, 76px);
+}
+
+.ft-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+
+.ft-hero__copy h1 {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  font-size: var(--fs-hero);
+  line-height: 1.14;
+  color: var(--ft-navy);
+  letter-spacing: -0.02em;
+}
+
+.ft-hero__copy p {
+  margin: 0 0 clamp(22px, 2.4vw, 30px);
+  font-size: var(--fs-md);
+  color: var(--ft-muted);
+}
+
+.ft-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ft-explore-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--sr-nav-purple);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ft-hero__media img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+}
+
+.ft-toolkit {
+  width: 100%;
+  padding-block: clamp(48px, 5.5vw, 80px);
+}
+
+.ft-toolkit h2 {
+  margin: 0 0 8px;
+  font-size: var(--fs-xl);
+  color: var(--ft-navy);
+}
+
+.ft-section-sub {
+  margin: 0 0 clamp(24px, 2.8vw, 36px);
+  font-size: var(--fs-md);
+  color: var(--ft-muted);
+}
+
+.ft-toolkit__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.ft-tool-card {
+  border: 1px solid #ebebeb;
+  border-radius: 12px;
+  padding: 10px 10px 22px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease;
+}
+
+.ft-tool-card:hover {
+  box-shadow: 0 12px 28px rgba(11, 7, 87, 0.06);
+}
+
+.ft-tool-card__img img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+.ft-tool-card__body {
+  padding: 20px 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.ft-tool-card__body h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--ft-navy);
+}
+
+.ft-tool-card__body p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ft-muted);
+}
+
+.ft-tool-card__cta {
+  margin-top: auto;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--sr-nav-purple);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   3. COURIER RATE CALCULATORS CAROUSEL, DARK CTA & FOOTER
+   ========================================================================== */
+.ft-couriers {
+  width: 100%;
+  background: #f7fafe;
+  padding-block: clamp(44px, 5vw, 72px);
+}
+
+.ft-couriers__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ft-couriers__head h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  color: var(--ft-navy);
+}
+
+.ft-couriers__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.ft-couriers__arrows button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #d5d7e5;
+  background: #ffffff;
+  color: var(--ft-navy);
+  font-size: var(--fs-md);
+  cursor: pointer;
+}
+
+.ft-couriers__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.ft-courier-card {
+  padding: 20px;
+  background: linear-gradient(52.97deg, #eaf5fe -19.38%, #ffffff 115.76%);
+  border: 1px solid #dce7ef;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ft-courier-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.ft-courier-card h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--ft-navy);
+}
+
+.ft-courier-link {
+  margin-top: auto;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--sr-nav-purple);
+  text-decoration: none;
+}
+
+.ft-platform-cta {
+  width: 100%;
+  padding-block: clamp(36px, 4vw, 60px);
+}
+
+.ft-platform-cta__box {
+  background-color: #1d113e;
+  border-radius: 22px;
+  padding: clamp(32px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.ft-platform-cta__copy h2 {
+  margin: 0 0 12px;
+  font-size: var(--fs-xl);
+  color: #ffffff;
+}
+
+.ft-platform-cta__copy p {
+  margin: 0 0 24px;
+  font-size: var(--fs-sm);
+  color: #ffffff;
+}
+
+.ft-white-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--ft-navy);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 11px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ft-platform-cta__media img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  display: block;
+  margin-inline: auto;
+}
+
+.ft-mobile-bottom-bar {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+
+  .ft-toolkit__grid,
+  .ft-couriers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ft-hero__grid,
+  .ft-toolkit__grid,
+  .ft-couriers__grid,
+  .ft-platform-cta__box {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-mobile-bottom-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px var(--sr-nav-side-pad);
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--ft-border);
+  }
+
+  .ft-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border-radius: 8px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .ft-mobile-btn--light {
+    background: #efeaff;
+    color: var(--sr-nav-purple);
+  }
+
+  .ft-mobile-btn--purple {
+    background: var(--sr-nav-purple);
+    color: #ffffff;
+  }
+}
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 1024px) {
+  .ft-couriers__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 900px) {
+  .ft-toolkit__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 820px) {
+  .ft-hero__grid { grid-template-columns:minmax(0,1fr) !important; }
+  .ft-platform-cta__box { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 600px) {
+  .ft-toolkit__grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 480px) {
+  .ft-couriers__grid { grid-template-columns:minmax(0,1fr) !important; }
+}

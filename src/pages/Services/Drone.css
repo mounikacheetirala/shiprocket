@@ -1,0 +1,739 @@
+/* ==========================================================================
+   Shiprocket Same-Day Drone Delivery Services Full-Screen Stylesheet
+   - Sticky navbar while scrolling down
+   - Occupies 100% of the screen width across all viewports
+   - Uses clamp() consistently so spacing stays identical when minimizing/maximizing
+   ========================================================================== */
+
+:root {
+  --sr-nav-purple: #735ae5;
+  --sr-nav-purple-dark: #5e44d4;
+  --sr-nav-scroll-bg: #fffc;
+  --sr-nav-text: #1e1b38;
+  --sr-nav-muted: #6c6988;
+  --sr-nav-border: #ececf4;
+  --sr-nav-hover-bg: #f6f4ff;
+  --sr-nav-vas-bg: #f5f5f9;
+  --sr-nav-max-width: min(1900px, 100%);
+  --sr-nav-side-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+  --srdd-navy: #0b0757;
+  --srdd-text: #1c1d2c;
+  --srdd-muted: #575757;
+  --srdd-border: #e5e7f2;
+
+  /* Fluid typography via clamp() */
+  --fs-xs: clamp(0.74rem, 0.2vw + 0.7rem, 0.88rem);
+  --fs-sm: clamp(0.85rem, 0.25vw + 0.8rem, 1rem);
+  --fs-base: clamp(0.95rem, 0.35vw + 0.88rem, 1.1rem);
+  --fs-md: clamp(1.05rem, 0.45vw + 0.95rem, 1.25rem);
+  --fs-lg: clamp(1.25rem, 0.85vw + 1.05rem, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.5vw + 1.2rem, 2.5rem);
+  --fs-hero: clamp(2.1rem, 2.9vw + 1.25rem, 3.65rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.srdd-page {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "TWKLausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--srdd-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.srdd-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.srdd-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.srdd-inner {
+  width: 100%;
+  max-width: var(--sr-nav-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sr-nav-side-pad);
+}
+
+.srdd-grad-text {
+  background: linear-gradient(99deg, #ffc465 0%, #5338ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.srdd-blue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.srdd-blue-btn:hover {
+  background-color: var(--sr-nav-purple-dark);
+}
+
+/* ==========================================================================
+   1. TOP PROMO STRIP & STICKY PRIMARY TOP NAVBAR
+   ========================================================================== */
+.srdd-top-strip {
+  width: 100%;
+  background: linear-gradient(90deg, #eef2ff 0%, #fff4e8 100%);
+  border-bottom: 1px solid rgba(11, 7, 87, 0.08);
+  padding-block: clamp(8px, 1vw, 12px);
+}
+
+.srdd-top-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.5vw, 18px);
+}
+
+.srdd-top-strip__text {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  color: var(--srdd-navy);
+}
+
+.srdd-speaker-icon {
+  width: 24px;
+  height: auto;
+  margin-right: 6px;
+}
+
+.srdd-top-strip__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.srdd-tc {
+  font-size: var(--fs-xs);
+  color: var(--srdd-muted);
+}
+
+.srdd-top-strip__link {
+  background-color: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   2. DRONE DELIVERY SECTIONS
+   ========================================================================== */
+.srdd-hero {
+  width: 100%;
+  background: linear-gradient(244deg, #fde6cd 0%, #ebf3ff 100%);
+  padding-block: clamp(44px, 5vw, 76px);
+}
+
+.srdd-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+
+.srdd-hero__copy h1 {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  font-size: var(--fs-hero);
+  line-height: 1.14;
+  color: var(--srdd-navy);
+  letter-spacing: -0.02em;
+}
+
+.srdd-hero__copy p {
+  margin: 0 0 clamp(22px, 2.4vw, 30px);
+  font-size: var(--fs-md);
+  color: var(--srdd-muted);
+}
+
+.srdd-hero__media img {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+.srdd-peaks,
+.srdd-brands,
+.srdd-system,
+.srdd-coverage,
+.srdd-blogs,
+.srdd-dark-cta {
+  width: 100%;
+  padding-block: clamp(44px, 5vw, 72px);
+}
+
+.srdd-peaks {
+  background: #f6fafe;
+}
+
+.srdd-peaks__head {
+  margin-bottom: clamp(24px, 2.8vw, 36px);
+}
+
+.srdd-peaks__head h2 {
+  margin: 0 0 8px;
+  font-size: var(--fs-xl);
+  color: var(--srdd-navy);
+}
+
+.srdd-peaks__head p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--srdd-muted);
+}
+
+.srdd-peaks__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 0.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 34px);
+}
+
+.srdd-benefit-col {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.srdd-benefit-col li {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 2px 4px 16px rgba(127, 107, 246, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.srdd-benefit-col--left li {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.srdd-benefit-col img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.srdd-benefit-col h3 {
+  margin: 0 0 4px;
+  font-size: var(--fs-md);
+  color: var(--srdd-navy);
+}
+
+.srdd-benefit-col p {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--srdd-muted);
+}
+
+.srdd-drone-center img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+.srdd-peaks__cta {
+  margin-top: clamp(28px, 3vw, 40px);
+  text-align: center;
+}
+
+.srdd-brands h2,
+.srdd-system__head h2,
+.srdd-coverage__copy h2,
+.srdd-blogs h2,
+.srdd-dark-cta__box h2 {
+  margin: 0 0 10px;
+  font-size: var(--fs-xl);
+  color: var(--srdd-navy);
+}
+
+.srdd-brands__row {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.srdd-brand-card {
+  background: #ffffff;
+  border: 1px solid #e1ddff;
+  border-radius: 12px;
+  height: 76px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 8px 30px rgba(0, 0, 0, 0.03);
+}
+
+.srdd-brand-card img {
+  max-height: 40px;
+  width: auto;
+  display: block;
+}
+
+.srdd-system {
+  background: #1d113e;
+  color: #ffffff;
+}
+
+.srdd-system__head h2,
+.srdd-system__head p {
+  color: #ffffff;
+}
+
+.srdd-system__head p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: #e3e1f7;
+}
+
+.srdd-system__grid {
+  margin-top: clamp(24px, 3vw, 38px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: center;
+}
+
+.srdd-step-tabs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.srdd-step-tab {
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(175, 162, 255, 0.25);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(
+    89.76deg,
+    rgba(175, 162, 255, 0.16) 1.56%,
+    rgba(29, 17, 62, 0.1) 95.74%
+  );
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.srdd-step-tab.active {
+  border-color: #ffffff;
+  background: linear-gradient(
+    89.76deg,
+    rgba(255, 255, 255, 0.22) 1.56%,
+    rgba(29, 17, 62, 0.15) 95.74%
+  );
+}
+
+.srdd-step-tab h4 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: #ffffff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.srdd-step-tab p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: #ffffff;
+}
+
+.srdd-step-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+}
+
+.srdd-coverage__box {
+  background: linear-gradient(180deg, #f6f6fd 8.1%, #ffffff 103.14%);
+  border: 1px solid var(--srdd-border);
+  border-radius: 22px;
+  padding: clamp(28px, 3.5vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.srdd-coverage__copy p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--srdd-muted);
+}
+
+.srdd-city-markers {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.srdd-city-markers li {
+  position: relative;
+  padding-left: 16px;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--srdd-navy);
+}
+
+.srdd-city-markers li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 4px;
+  height: calc(100% + 10px);
+  border-radius: 12px;
+  background: linear-gradient(133.24deg, #ffc465 -11.29%, #5338ff 101.07%);
+}
+
+.srdd-city-markers li.srdd-city-soon {
+  font-size: var(--fs-md);
+  color: var(--srdd-muted);
+}
+
+.srdd-coverage__media img {
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+  border-radius: 16px;
+}
+
+.srdd-blogs__grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.srdd-blog-card {
+  background: #ffffff;
+  border: 1px solid var(--srdd-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.srdd-blog-card__img img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.srdd-blog-card__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.srdd-blog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: var(--srdd-muted);
+}
+
+.srdd-blog-cats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.srdd-blog-cats a {
+  background: #efeaff;
+  color: var(--sr-nav-purple);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.srdd-blog-card__body h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.35;
+}
+
+.srdd-blog-card__body h3 a {
+  color: var(--srdd-navy);
+  text-decoration: none;
+}
+
+.srdd-blog-link {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--sr-nav-purple);
+  text-decoration: none;
+}
+
+.srdd-blog-author {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--srdd-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.srdd-blog-author img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.srmc-author-name,
+.srdd-author-name,
+.srdd-author-role {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--srdd-muted);
+}
+
+.srdd-author-name {
+  font-weight: 700;
+  color: #141413;
+}
+
+.srdd-dark-cta__box {
+  background: #1d113e;
+  border-radius: 22px;
+  padding: clamp(32px, 4vw, 48px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.srdd-dark-cta__box h2 {
+  color: #ffffff;
+}
+
+.srdd-dark-cta__box p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: #e3e1f7;
+}
+
+.srdd-white-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #ffffff;
+  color: var(--srdd-navy);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Callback Modal */
+.srdd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 7, 87, 0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.srdd-modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 780px;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  box-shadow: 0 24px 60px rgba(11, 7, 87, 0.28);
+}
+
+.srdd-modal-form {
+  padding: 24px;
+}
+
+.srdd-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.srdd-modal-top h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--srdd-navy);
+}
+
+.srdd-modal-close {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.srdd-modal-close img {
+  width: 18px;
+  height: 18px;
+}
+
+.srdd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.srdd-form input,
+.srdd-form select {
+  height: 40px;
+  border: 1px solid #d4d7e8;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: var(--fs-sm);
+}
+
+.srdd-modal-success {
+  padding: 16px 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #0f8a4f;
+}
+
+.srdd-modal-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   3. FOOTER
+   ========================================================================== */
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+
+  .srdd-brands__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .srdd-hero__grid,
+  .srdd-peaks__grid,
+  .srdd-brands__row,
+  .srdd-system__grid,
+  .srdd-coverage__box,
+  .srdd-blogs__grid,
+  .srdd-modal-card {
+    grid-template-columns: 1fr;
+  }
+
+  .srdd-benefit-col--left li {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 1100px) {
+  .srdd-brands__row { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+}
+@media (max-width: 900px) {
+  .srdd-peaks__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .srdd-blogs__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 820px) {
+  .srdd-hero__grid { grid-template-columns:minmax(0,1fr) !important; }
+  .srdd-coverage__box { grid-template-columns:minmax(0,1fr) !important; }
+  .srdd-modal-card { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 768px) {
+  .srdd-brands__row { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 600px) {
+  .srdd-peaks__grid { grid-template-columns:minmax(0,1fr) !important; }
+  .srdd-blogs__grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 520px) {
+  .srdd-system__grid { grid-template-columns:minmax(0,1fr) !important; }
+}

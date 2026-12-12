@@ -1,0 +1,924 @@
+/* ==========================================================================
+   SHIPROCKET CARGOX - REACT STYLESHEET
+   Design Rule:
+   1. Full-screen layout matching Cargo Shipping (--sr-full-max: min(1900px, 100%)).
+   2. Fixed layout spacing, gutters, padding, gaps, heights, & multi-column
+      structure stay IDENTICAL even when minimized to 50% screen width.
+   3. ONLY the text shrinks and grows smoothly via clamp() when resizing.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --sr-full-max: min(1900px, 100%);
+  --sr-gutter: 32px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #141413;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cx-site {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.cx-container {
+  width: 100%;
+  max-width: var(--sr-full-max);
+  margin: 0 auto;
+  padding-inline: var(--sr-gutter);
+}
+
+/* ==========================================================================
+   FLUID TYPOGRAPHY SYSTEM (ONLY TEXT SHRINKS & GROWS ON RESIZE)
+   ========================================================================== */
+.cx-fluid-h1 {
+  font-size: clamp(22px, 3.3vw, 52px);
+  line-height: 1.2;
+}
+
+.cx-fluid-h2 {
+  font-size: clamp(19px, 2.7vw, 46px);
+  line-height: 1.24;
+}
+
+.cx-fluid-h3 {
+  font-size: clamp(14px, 1.45vw, 24px);
+  line-height: 1.32;
+}
+
+.cx-fluid-h4 {
+  font-size: clamp(13px, 1.2vw, 20px);
+  line-height: 1.38;
+}
+
+.cx-fluid-stat {
+  font-size: clamp(16px, 1.55vw, 25px);
+  line-height: 1.2;
+}
+
+.cx-fluid-body-lg {
+  font-size: clamp(12px, 1.15vw, 18px);
+  line-height: 1.6;
+}
+
+.cx-fluid-body {
+  font-size: clamp(11px, 1vw, 16px);
+  line-height: 1.6;
+}
+
+.cx-fluid-nav {
+  font-size: clamp(10.5px, 0.95vw, 15px);
+}
+
+.cx-fluid-btn {
+  font-size: clamp(11px, 1vw, 16px);
+}
+
+.cx-fluid-input {
+  font-size: clamp(11px, 0.95vw, 15px);
+}
+
+.cx-fluid-sm-bold {
+  font-size: clamp(10.5px, 0.92vw, 15px);
+}
+
+.cx-fluid-sm {
+  font-size: clamp(10px, 0.88vw, 14px);
+}
+
+.cx-fluid-xs {
+  font-size: clamp(9px, 0.78vw, 13px);
+}
+
+/* ==========================================================================
+   SUB-HEADER (SHIPROCKET CARGOX)
+   ========================================================================== */
+.cx-sub-header {
+  position: sticky;
+  top: 0;
+  z-index: 990 !important;
+  width: 100%;
+  height: 68px;
+  background: #ffffff;
+  border-bottom: 1px solid #eef0f6;
+  box-shadow: 0 4px 20px rgba(11, 7, 87, 0.04);
+}
+
+.cx-sub-header .cx-container,
+.cx-header-row {
+  height: 100%;
+}
+
+.cx-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cx-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.cx-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.cx-nav-item {
+  position: relative;
+}
+
+.cx-nav-trigger,
+.cx-nav-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #141413;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cx-nav-trigger:hover,
+.cx-nav-link:hover {
+  color: #735ae5;
+}
+
+.cx-nav-cta {
+  background: #735ae5;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cx-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #eceef5;
+  border-radius: 12px;
+  box-shadow: 0 16px 32px rgba(11, 7, 87, 0.1);
+  min-width: 230px;
+  z-index: 1004;
+}
+
+.cx-dropdown-menu li a {
+  display: block;
+  padding: 8px 10px;
+  color: #1f2937;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.cx-dropdown-menu li a:hover {
+  background: #f5f3ff;
+  color: #735ae5;
+}
+
+/* ==========================================================================
+   HERO SECTION & LEAD FORM CARD (Fixed 2-Column Structure)
+   ========================================================================== */
+.cx-hero-section {
+  background: url(https://sr-website-01.shiprocket.in/sr-website/cargox-bg-E7elmZ.webp) no-repeat
+    center / cover;
+  padding: 72px 0 84px;
+}
+
+.cx-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.cx-hero-title {
+  margin: 0 0 18px;
+  color: #141413;
+  font-weight: 700;
+}
+
+.cx-hero-subtitle {
+  margin: 0 0 32px;
+  color: #374151;
+}
+
+.cx-stats-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+  max-width: 560px;
+}
+
+.cx-stat-item {
+  flex: 1;
+  position: relative;
+  padding-left: 15px;
+}
+
+.cx-stat-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 48px;
+  border-radius: 2px;
+  background: linear-gradient(172.77deg, #715bff -3.26%, #a6edff 132.51%);
+}
+
+.cx-stat-number {
+  margin: 0;
+  font-weight: 700;
+  color: #141413;
+}
+
+.cx-stat-label {
+  margin: 4px 0 0;
+  color: #141413;
+}
+
+.cx-lead-card {
+  max-width: 480px;
+  margin-left: auto;
+  padding: 28px;
+  border: 1px solid rgba(20, 20, 19, 0.06);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 16px 48px rgba(20, 20, 19, 0.1);
+}
+
+.cx-lead-heading {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: #141413;
+}
+
+.cx-lead-sub {
+  margin: 0 0 20px;
+  color: #5c5c66;
+}
+
+.cx-field {
+  margin-bottom: 12px;
+}
+
+.cx-input,
+.cx-select {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #dcdce3;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #141413;
+  outline: none;
+}
+
+.cx-input:focus,
+.cx-select:focus {
+  border-color: #735ae5;
+  box-shadow: 0 0 0 4px rgba(115, 90, 229, 0.14);
+}
+
+.cx-input.is-invalid,
+.cx-select.is-invalid {
+  border-color: #d92d20;
+  background-color: #fffafa;
+}
+
+.cx-field-error {
+  display: block;
+  margin-top: 5px;
+  color: #d92d20;
+}
+
+.cx-primary-submit {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 12px;
+  background: #735ae5;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(115, 90, 229, 0.28);
+}
+
+.cx-primary-submit:hover {
+  background: #6247d9;
+}
+
+.cx-lead-done {
+  padding: 24px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cx-done-check {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #e9f8ef;
+  color: #1a9c55;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   HOW IT WORKS & CTA STRIP
+   ========================================================================== */
+.cx-section {
+  padding: 80px 0;
+}
+
+.cx-bg-gray {
+  background: #f4f4f6;
+}
+
+.cx-bg-white {
+  background: #ffffff;
+}
+
+.cx-pt-0 {
+  padding-top: 0;
+}
+
+.cx-mb-48 {
+  margin-bottom: 48px;
+}
+
+.cx-mb-40 {
+  margin-bottom: 40px;
+}
+
+.cx-mb-36 {
+  margin-bottom: 36px;
+}
+
+.cx-mt-16 {
+  margin-top: 16px;
+}
+
+.cx-mt-24 {
+  margin-top: 24px;
+}
+
+.cx-section-title {
+  margin: 0 0 10px;
+  color: #141413;
+  font-weight: 700;
+}
+
+.cx-section-sub {
+  margin: 0;
+  color: #4b5563;
+}
+
+.cx-steps-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cx-step-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cx-step-icon {
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+
+.cx-step-icon img {
+  max-height: 58px;
+  width: auto;
+}
+
+.cx-step-badge {
+  display: inline-block;
+  color: #141413;
+  background: #e8e3ff;
+  border: 1px solid #e8e3ff;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.cx-step-desc {
+  margin: 0;
+  color: #374151;
+}
+
+.cx-cta-strip-section {
+  padding: 12px 0;
+}
+
+.cx-cta-strip {
+  background-color: #5641ba;
+  background-image: url(https://sr-website.shiprocket.in/wp-content/uploads/2023/07/map-globe-2.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  border-radius: 16px;
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cx-cta-strip-title {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cx-white-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  background: #ffffff;
+  color: #141413;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   5-CARD BENTO ADVANTAGES GRID (2 Top + 3 Bottom Fixed)
+   ========================================================================== */
+.cx-bento-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.cx-bento-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cx-bento-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cx-bento-body {
+  padding: 24px;
+}
+
+.cx-bento-title {
+  margin: 0 0 8px;
+  color: #141413;
+  font-weight: 700;
+}
+
+.cx-bento-desc {
+  margin: 0;
+  color: #4b5563;
+}
+
+.cx-bento-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   3 DELIVERY TIERS & FAQ
+   ========================================================================== */
+.cx-tiers-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cx-tier-card {
+  background: linear-gradient(59deg, #eaf5fe 0%, #ffffff 100%);
+  border: 1px solid #dce7ef;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.cx-tier-icon {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #dce7ef;
+}
+
+.cx-tier-icon img {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+.cx-tier-title {
+  margin: 0 0 8px;
+  color: #735ae5;
+  font-weight: 600;
+}
+
+.cx-tier-desc {
+  margin: 0;
+  color: #4b5563;
+}
+
+.cx-center-cta {
+  text-align: center;
+  margin-top: 36px;
+}
+
+.cx-blue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background: #735ae5;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cx-faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cx-faq-item {
+  border-bottom: 1px solid #efeff3;
+  padding: 18px 0;
+}
+
+.cx-faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  color: #141413;
+}
+
+.cx-faq-toggle {
+  font-size: 20px;
+  color: #735ae5;
+  font-weight: 600;
+}
+
+.cx-faq-answer {
+  margin: 10px 0 0;
+  color: #4b5563;
+}
+
+/* ==========================================================================
+   TRANSPARENT PRICING DARK BANNER
+   ========================================================================== */
+.cx-dark-banner-section {
+  background: #1d113e;
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0;
+}
+
+.cx-dark-banner-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.cx-dark-title {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cx-dark-desc {
+  margin: 0 0 14px;
+  color: #c4c4c4;
+}
+
+.cx-dark-globe img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   BLOG GRID (Fixed 3-Column Grid)
+   ========================================================================== */
+.cx-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cx-blog-card {
+  background: #ffffff;
+  border: 1px solid #eceef5;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cx-blog-thumb img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.cx-blog-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cx-blog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #6b7280;
+}
+
+.cx-blog-cat {
+  background: #f3f0ff;
+  color: #735ae5;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cx-blog-title-link {
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.cx-blog-title {
+  margin: 0;
+  color: #141413;
+  font-weight: 700;
+}
+
+.cx-explore-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #735ae5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cx-explore-link img {
+  width: 14px;
+  height: 14px;
+}
+
+.cx-author-row {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f3f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cx-author-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cx-author-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cx-author-name {
+  margin: 0;
+  font-weight: 600;
+  color: #111827;
+}
+
+.cx-author-role,
+.cx-post-date {
+  margin: 0;
+  color: #6b7280;
+}
+
+/* ==========================================================================
+   FOOTER (Fixed 5-Column Grid)
+   ========================================================================== */
+
+/* ==========================================================================
+   GET QUOTE ON CALL & SUCCESS MODALS
+   ========================================================================== */
+.cx-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cx-modal-card {
+  position: relative;
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 20px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.cx-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  color: #141413;
+  cursor: pointer;
+}
+
+.cx-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cx-modal-header img {
+  width: 22px;
+  height: 22px;
+}
+
+.cx-modal-title {
+  margin: 0;
+  color: #141413;
+  font-weight: 700;
+}
+
+.cx-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cx-modal-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cx-modal-group input,
+.cx-modal-group select {
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: #ffffff;
+  width: 100%;
+}
+
+.cx-modal-success {
+  max-width: 520px;
+  text-align: center;
+}
+
+.cx-calling-icon {
+  width: 84px;
+  height: auto;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.cx-success-title {
+  margin: 0 0 12px;
+  background: linear-gradient(286deg, #56d2ff, #4ccc7d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.cx-success-desc {
+  margin: 0 0 24px;
+  color: #374151;
+}
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 900px) {
+  .cx-steps-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .cx-bento-bottom { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .cx-tiers-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .cx-blog-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 820px) {
+  .cx-hero-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .cx-dark-banner-inner { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 768px) {
+  .cx-hero-section { padding:clamp(20px,7vw,72px) 0 clamp(20px,7vw,84px) !important; }
+  .cx-section { padding:clamp(20px,7vw,80px) 0 !important; }
+  .cx-cta-strip { padding:32px clamp(20px,7vw,48px) !important; }
+  .cx-dark-banner-section { padding:clamp(20px,7vw,76px) 0 !important; }
+}
+@media (max-width: 600px) {
+  .cx-steps-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .cx-bento-bottom { grid-template-columns:minmax(0,1fr) !important; }
+  .cx-tiers-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .cx-blog-grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 520px) {
+  .cx-bento-top { grid-template-columns:minmax(0,1fr) !important; }
+  .cx-modal-grid { grid-template-columns:minmax(0,1fr) !important; }
+}

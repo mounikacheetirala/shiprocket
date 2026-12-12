@@ -1,0 +1,642 @@
+/* ==========================================================================
+   Shiprocket Quick Laptop Delivery Services Full-Screen Stylesheet
+   - Sticky navbar while scrolling down
+   - Occupies 100% of the screen width across all viewports
+   - Uses clamp() consistently so spacing stays identical when minimizing/maximizing
+   ========================================================================== */
+
+:root {
+  --sr-nav-purple: #735ae5;
+  --sr-nav-purple-dark: #5e44d4;
+  --sr-nav-scroll-bg: #fffc;
+  --sr-nav-text: #1e1b38;
+  --sr-nav-muted: #6c6988;
+  --sr-nav-border: #ececf4;
+  --sr-nav-hover-bg: #f6f4ff;
+  --sr-nav-vas-bg: #f5f5f9;
+  --sr-nav-max-width: min(1900px, 100%);
+  --sr-nav-side-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+  --sld-navy: #0b0757;
+  --sld-text: #1c1d2c;
+  --sld-muted: #575757;
+  --sld-border: #e5e7f2;
+
+  /* Fluid typography via clamp() */
+  --fs-xs: clamp(0.74rem, 0.2vw + 0.7rem, 0.88rem);
+  --fs-sm: clamp(0.85rem, 0.25vw + 0.8rem, 1rem);
+  --fs-base: clamp(0.95rem, 0.35vw + 0.88rem, 1.1rem);
+  --fs-md: clamp(1.05rem, 0.45vw + 0.95rem, 1.25rem);
+  --fs-lg: clamp(1.25rem, 0.85vw + 1.05rem, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.5vw + 1.2rem, 2.5rem);
+  --fs-hero: clamp(2.1rem, 2.9vw + 1.25rem, 3.65rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.sld-page {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "TWKLausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--sld-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sld-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.sld-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.sra-inner {
+  width: 100%;
+  max-width: var(--sr-nav-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sr-nav-side-pad);
+}
+
+.sld-purple-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--sr-nav-purple);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 13px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sld-purple-btn:hover {
+  background-color: var(--sr-nav-purple-dark);
+}
+
+.sra-white-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--sld-navy);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 13px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sld-center-cta {
+  margin-top: 28px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   1. STICKY PRIMARY TOP NAVBAR & QUICK SUB-NAVBAR
+   ========================================================================== */
+
+.sld-subbar {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--sld-border);
+  padding-block: clamp(8px, 0.9vw, 12px);
+}
+
+.sld-subbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sld-subbar__brand img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+.sld-subbar__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  flex-wrap: wrap;
+}
+
+.sld-subbar__nav a,
+.sld-subbar__dropdown > button {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--sr-nav-text);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.sld-subbar__dropdown {
+  position: relative;
+}
+
+.sld-subbar__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  background: #ffffff;
+  border: 1px solid var(--sld-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(18, 16, 48, 0.12);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 900;
+}
+
+.sld-subbar__menu a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: var(--fs-xs);
+  color: var(--sr-nav-text);
+  text-decoration: none;
+}
+
+.sld-subbar__menu a:hover,
+.sld-subbar__menu a.is-current {
+  background: #f4f3fc;
+  color: var(--sr-nav-purple);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. LAPTOP DELIVERY PAGE SECTIONS
+   ========================================================================== */
+.sld-hero {
+  width: 100%;
+  background: linear-gradient(244deg, #fde6cd 0%, #ebf3ff 100%);
+  padding-block: clamp(44px, 5vw, 76px);
+}
+
+.sld-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: center;
+}
+
+.sld-hero__copy h1 {
+  margin: 0 0 14px;
+  font-size: var(--fs-hero);
+  line-height: 1.14;
+  color: #141413;
+  letter-spacing: -0.02em;
+}
+
+.sld-hero__copy p {
+  margin: 0 0 24px;
+  font-size: var(--fs-md);
+  color: #1a1a1a;
+}
+
+.sld-hero__media img {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+}
+
+.sld-cities {
+  width: 100%;
+  background: #010223;
+  color: #ffffff;
+  padding-block: clamp(48px, 5.5vw, 80px);
+}
+
+.sld-cities h2 {
+  margin: 0 0 10px;
+  font-size: var(--fs-xl);
+  color: #ffffff;
+}
+
+.sld-cities__sub {
+  margin: 0 0 28px;
+  max-width: 720px;
+  font-size: var(--fs-md);
+  color: #d6d7ec;
+}
+
+.sld-cities__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.sld-city-card {
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.sld-city-card:hover {
+  transform: translateY(-4px);
+}
+
+.sld-city-card__img {
+  width: 100%;
+  max-width: 112px;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  padding: 8px;
+  margin: 0 auto 10px;
+  background: linear-gradient(
+    148.1deg,
+    rgba(253, 197, 136, 0.4) 21.82%,
+    rgba(168, 138, 251, 0.4) 80.48%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sld-city-card__img img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.sld-city-card p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.sld-why,
+.sld-features,
+.sld-steps,
+.sld-faqs {
+  width: 100%;
+  padding-block: clamp(48px, 5.5vw, 80px);
+}
+
+.sld-features,
+.sld-steps {
+  background: #f4f4f6;
+}
+
+.sld-why h2,
+.sld-features h2,
+.sld-steps__head h2,
+.sld-faqs h2 {
+  margin: 0 0 24px;
+  font-size: var(--fs-xl);
+  color: var(--sld-navy);
+}
+
+.sld-why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.sld-why-card {
+  background: #f8f9fd;
+  border: 1px solid var(--sld-border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sld-why-card__img img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.sld-why-card h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: #141413;
+}
+
+.sld-why-card p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--sld-muted);
+}
+
+.sld-features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.sld-feat-card {
+  background: #ffffff;
+  border: 1px solid var(--sld-border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sld-feat-card img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.sld-feat-card h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--sld-navy);
+}
+
+.sld-feat-card p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--sld-muted);
+}
+
+.sld-benefit {
+  width: 100%;
+  background: #141413;
+  color: #ffffff;
+  padding-block: clamp(48px, 5.5vw, 80px);
+}
+
+.sld-benefit h2 {
+  margin: 0 0 28px;
+  font-size: var(--fs-xl);
+  color: #ffffff;
+}
+
+.sld-benefit h2 span {
+  color: #b6ff00;
+}
+
+.sld-benefit__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.sld-benefit-card {
+  background: #222222;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.sld-benefit-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.sld-benefit-card__body {
+  padding: 22px;
+}
+
+.sld-benefit-card__body h3 {
+  margin: 0 0 8px;
+  font-size: var(--fs-lg);
+  color: #ffffff;
+}
+
+.sld-benefit-card__body p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: #c9c6c6;
+}
+
+.sld-steps__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.sld-steps__head h2 {
+  margin: 0;
+}
+
+.sld-steps__arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.sld-steps__arrows button {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--sld-border);
+  color: #141413;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sld-steps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.sld-step-card {
+  background: #ffffff;
+  border: 1px solid var(--sld-border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sld-step-card img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.sld-step-badge {
+  display: inline-block;
+  width: fit-content;
+  background: #e8e3ff;
+  color: var(--sr-nav-purple);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.sld-step-card h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: #141413;
+}
+
+.sld-step-card p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--sld-muted);
+}
+
+.sld-cta-band {
+  width: 100%;
+  padding-block: clamp(24px, 3vw, 44px);
+}
+
+.sld-cta-box {
+  background: linear-gradient(
+    62deg,
+    #8eb6f3 0%,
+    #babbed 24%,
+    #91e3c9 49%,
+    #effdf4 75%,
+    #e9fef0 100%
+  );
+  border-radius: 22px;
+  padding: clamp(32px, 4vw, 56px);
+  text-align: center;
+}
+
+.sld-cta-box h2 {
+  margin: 0 0 10px;
+  font-size: var(--fs-xl);
+  color: #141413;
+}
+
+.sld-cta-box p {
+  margin: 0 0 22px;
+  font-size: var(--fs-md);
+  color: #141413;
+}
+
+.sld-faq-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sld-faq-item {
+  background: #f8f9fd;
+  border: 1px solid var(--sld-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sld-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--sld-navy);
+  cursor: pointer;
+}
+
+.sld-faq-answer {
+  margin: 0;
+  padding: 0 22px 18px;
+  font-size: var(--fs-sm);
+  color: var(--sld-muted);
+}
+
+/* ==========================================================================
+   3. FOOTER
+   ========================================================================== */
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+
+  .sld-cities__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sld-features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .sld-hero__grid,
+  .sld-cities__grid,
+  .sld-why__grid,
+  .sld-features__grid,
+  .sld-benefit__grid,
+  .sld-steps__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Auto responsive overrides (mobile + tablet) === */
+@media (max-width: 1100px) {
+  .sld-cities__grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+}
+@media (max-width: 1024px) {
+  .sld-features__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 900px) {
+  .sld-why__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .sld-benefit__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .sld-steps__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 768px) {
+  .sld-cities__grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 600px) {
+  .sld-why__grid { grid-template-columns:minmax(0,1fr) !important; }
+  .sld-benefit__grid { grid-template-columns:minmax(0,1fr) !important; }
+  .sld-steps__grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 520px) {
+  .sld-hero__grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width: 480px) {
+  .sld-features__grid { grid-template-columns:minmax(0,1fr) !important; }
+}
