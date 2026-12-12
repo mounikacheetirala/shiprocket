@@ -1382,7 +1382,7 @@ const KB_CATEGORIES: KbCategory[] = [
     folders: [
       {
         title: "General FAQs & Settings",
-        href: "/support/solutions/folders/43000574685",
+        href: "/pages/faq",
         count: 7,
         viewAllHref: "/support/solutions/folders/43000574685",
         articles: [
@@ -1503,7 +1503,7 @@ const KB_CATEGORIES: KbCategory[] = [
           },
           {
             title: "Instant COD FAQs",
-            href: "/support/solutions/articles/152000000970-instant-cod-faqs",
+            href: "/products/cod",
           },
         ],
       },
@@ -1541,7 +1541,7 @@ const KB_CATEGORIES: KbCategory[] = [
   },
   {
     title: "FAQ",
-    href: "/support/solutions/43000271415",
+    href: "/resources/faq",
     folders: [
       {
         title: "Others",
@@ -1587,7 +1587,7 @@ const KB_CATEGORIES: KbCategory[] = [
     folders: [
       {
         title: "fastrr Checkout:",
-        href: "/support/solutions/folders/152000000151",
+        href: "/products/fastrr",
         count: 8,
         viewAllHref: "/support/solutions/folders/152000000151",
         articles: [
@@ -1815,7 +1815,7 @@ const KnowledgeBase: React.FC = () => {
         <div className="srkb-inner srkb-banner__inner">
           <div className="srkb-banner__brand">
             <a
-              href="https://support.shiprocket.in"
+              href="/shipping/"
               className="srkb-logo-link"
               aria-label="Shiprocket Customer Support Home"
             >

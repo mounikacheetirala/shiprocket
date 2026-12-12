@@ -125,7 +125,7 @@ const SELL_PRODUCTS: Record<SellCategoryKey, SellProductTile[]> = {
     {
       title: "fastrr By Shiprocket",
       description: "India first AI Native Pre-Order Suite",
-      href: "https://fastrrai.shiprocket.in/",
+      href: "/products/fastrr",
       icon: "https://www.shiprocket.in/wp-content/uploads/2026/07/favicon.png",
     },
     {
@@ -194,7 +194,7 @@ const SELL_PRODUCTS: Record<SellCategoryKey, SellProductTile[]> = {
     {
       title: "Instant COD",
       description: "Faster COD payouts",
-      href: "https://www.shiprocket.in/instant-cod/",
+      href: "/products/cod",
     },
   ],
 };

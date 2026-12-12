@@ -185,18 +185,18 @@ const VAS_LINKS: { label: string; href: string }[] = [
     label: "Delight Tracking",
     href: "/products/delight-tracking",
   },
-  { label: "Instant COD", href: "https://www.shiprocket.in/instant-cod/" },
+  { label: "Instant COD", href: "/products/cod" },
   {
     label: "Instant Pick Up",
     href: "/products/instant-pickup",
   },
   { label: "Shiprocket Prime", href: "/products/shiprocket-prime" },
-  { label: "Omuni", href: "https://omuni.com/" },
+  { label: "Omuni", href: "/products/omuni" },
   { label: "Packaging", href: "/products/packaging" },
   { label: "Co-Pilot", href: "/products/copilot" },
   {
     label: "Returns Management",
-    href: "https://www.shiprocket.in/post-purchase-tracking/",
+    href: "/products/returns",
   },
 ];
 
@@ -257,7 +257,7 @@ const RESOURCE_HELP: NavDropdownItem[] = [
   },
   {
     label: "Knowledge Base",
-    href: "https://support.shiprocket.in/support/home",
+    href: "/resources/knowledge-base",
     icon: "📚",
     external: true,
   },

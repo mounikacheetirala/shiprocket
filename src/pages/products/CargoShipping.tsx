@@ -219,7 +219,7 @@ const PARTNER_LINKS = [
 const RESOURCE_LINKS = [
   { label: "Shipping Rate Calculator", href: "/resources/shipping-rate-calculator" },
   { label: "Volumetric Weight Calculator", href: "/resources/volumetric-weight-calculator" },
-  { label: "Knowledge Base", href: "https://support.shiprocket.in/support/home" },
+  { label: "Knowledge Base",     href: "/resources/knowledge-base", },
   { label: "Coupons", href: "https://www.shiprocket.in/coupons/" },
   { label: "FAQ's", href: "/resources/faq" },
   { label: "Developers", href: "/resources/developers" },

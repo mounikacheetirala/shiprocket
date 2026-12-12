@@ -165,7 +165,7 @@ const SELL_ONLINE_CATEGORIES: SosCategory[] = [
       {
         title: 'Instant COD',
         description: 'Faster COD payouts',
-        href: 'https://www.shiprocket.in/instant-cod/',
+        href: '/products/cod',
       },
     ],
   },

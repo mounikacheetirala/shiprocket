@@ -359,3 +359,27 @@ body,
   .srdb-features-list { grid-template-columns:minmax(0,1fr) !important; }
   .srdb-testi-grid { grid-template-columns:minmax(0,1fr) !important; }
 }
+/* ==========================================================================
+   KEEP MAIN NAVBAR & DROPDOWNS ABOVE DELIVERY BOOST SUB-HEADER
+   ========================================================================== */
+.site-header,
+.sr-top-header,
+.sr-quick-top-header {
+  position: relative;
+  z-index: 1010;
+}
+
+.site-header .dropdown-menu,
+.site-header .dropdown-content,
+.site-header .nav-dropdown,
+.sr-top-header .sr-mega-menu,
+.sr-quick-top-header .sr-quick-mega {
+  position: absolute;
+  z-index: 1025;
+}
+
+.srdb-sub-header {
+  position: sticky;
+  top: 0;
+  z-index: 990;
+}

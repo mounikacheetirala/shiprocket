@@ -473,7 +473,7 @@ const InstantPickup: React.FC = () => {
                 <li><a href="/resources/shipping-rate-calculator">Shipping Rate Calculator</a></li>
                 <li><a href="/resources/volumetric-weight-calculator">Volumetric Weight Calculator</a></li>
                 <li><a href="/resources/free-ecommerce-tools">Free eCommerce Tools</a></li>
-                <li><a href="https://support.shiprocket.in/support/home" target="_blank" rel="noopener noreferrer">Knowledge Base</a></li>
+                <li><a href= "/resources/knowledge-base" target="_blank" rel="noopener noreferrer">Knowledge Base</a></li>
                 <li><a href="/resources/developers">Developers</a></li>
                 <li><a href="/resources/blog">Blog</a></li>
               </ul>

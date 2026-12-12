@@ -39,30 +39,39 @@ interface BlogPost {
   href: string;
 }
 
+const INVESTOR_ROUTES = {
+  announcements: '/pages/investors/announcements',
+  disclosure: '/pages/investors/disclosure',
+  investorContact: '/pages/investors/investor-contact',
+  result: '/pages/investors/result',
+  ipoDisclosure: '/pages/investors/IPODisclosure',
+  sustainability: '/pages/investors/sustainability',
+} as const;
+
 const IR_NAV_ITEMS: NavItem[] = [
   {
     label: 'Announcements',
-    href: 'https://www.shiprocket.in/investor-relations/announcements/',
+    href: INVESTOR_ROUTES.announcements,
   },
   {
     label: 'Governance',
-    href: 'https://www.shiprocket.in/investor-relations/corporate-governance/',
+    href: INVESTOR_ROUTES.disclosure,
     children: [
-      { label: 'Sustainability', href: 'https://www.shiprocket.in/sustainability/' },
-      { label: 'Resources', href: 'https://www.shiprocket.in/resources/' },
+      { label: 'Sustainability', href: INVESTOR_ROUTES.sustainability },
+      { label: 'Contact Us', href: INVESTOR_ROUTES.investorContact },
     ],
   },
   {
     label: 'Disclosures under Regulation 46',
-    href: 'https://www.shiprocket.in/investor-relations/disclosures-under-regulation-46/',
+    href: INVESTOR_ROUTES.disclosure,
   },
   {
     label: 'Results',
-    href: '/investor-relations/results/',
+    href: INVESTOR_ROUTES.result,
   },
   {
     label: 'IPO Disclosures',
-    href: 'https://www.shiprocket.in/ipo-disclosures/',
+    href: INVESTOR_ROUTES.ipoDisclosure,
   },
 ];
 
@@ -204,23 +213,27 @@ const LATEST_BLOGS: BlogPost[] = [
 const FOOTER_COMPANY_LINKS = [
   {
     label: 'Announcements',
-    href: 'https://www.shiprocket.in/investor-relations/announcements/',
+    href: INVESTOR_ROUTES.announcements,
   },
   {
     label: 'Governance',
-    href: 'https://www.shiprocket.in/investor-relations/corporate-governance/',
+    href: INVESTOR_ROUTES.disclosure,
   },
   {
     label: 'Sustainability',
-    href: 'https://www.shiprocket.in/sustainability/',
+    href: INVESTOR_ROUTES.sustainability,
   },
   {
     label: 'IPO Disclosures',
-    href: 'https://www.shiprocket.in/ipo-disclosures/',
+    href: INVESTOR_ROUTES.ipoDisclosure,
   },
   {
-    label: 'Resources',
-    href: 'https://www.shiprocket.in/resources/',
+    label: 'Contact Us',
+    href: INVESTOR_ROUTES.investorContact,
+  },
+  {
+    label: 'Results',
+    href: INVESTOR_ROUTES.result,
   },
 ];
 
@@ -448,10 +461,7 @@ export const InvestorRelationsPage: React.FC = () => {
           </div>
 
           <div className="ir-center-cta">
-            <a
-              href="https://www.shiprocket.in/investor-relations/announcements/"
-              className="ir-blue-btn ir-fluid-btn"
-            >
+            <a href={INVESTOR_ROUTES.announcements} className="ir-blue-btn ir-fluid-btn">
               See all announcements
             </a>
           </div>

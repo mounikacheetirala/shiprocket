@@ -1,4 +1,3 @@
-
 import "../../styles/footer.css";
 
 const socialLinks = [
@@ -33,75 +32,75 @@ const footerColumns = [
   {
     title: "Products",
     links: [
-      ["Shiprocket Shipping", "/shipping/"],
-      ["ShiprocketX", "/x/"],
-      ["Shiprocket Cargo", "https://cargo.shiprocket.in/"],
-      ["fastrr By Shiprocket", "/fastrr/"],
-      ["Shiprocket Quick", "/quick/"],
-      ["Shiprocket Fulfillment", "https://fulfillment.shiprocket.in/"],
-      ["Shiprocket Capital", "/capital/"],
-      ["Shiprocket Packaging", "https://packaging.shiprocket.in/"],
-      ["Shiprocket Omuni", "https://omuni.com/"],
-      ["Shiprocket Promise", "/promise/"],
-      ["Shiprocket Amplify", "/amplify/"],
-      ["Delivery Boost", "/delivery-boost/"],
-      ["Shiprocket Sense", "/sense/"],
-      ["Shiprocket Trends", "https://trends.shiprocket.in/"],
+      ["Shiprocket Shipping", "/"],
+      ["ShiprocketX", "/products/shiprocketx"],
+      ["Shiprocket Cargo", "/products/cargo"],
+      ["fastrr By Shiprocket", "/products/fastrr"],
+      ["Shiprocket Quick", "/products/quick"],
+      ["Shiprocket Fulfillment", "/products/fulfillment"],
+      ["Shiprocket Capital", "/products/capital"],
+      ["Shiprocket Packaging", "/products/packaging"],
+      ["Shiprocket Omuni", "/products/omuni"],
+      ["Shiprocket Promise", "/products/promise"],
+      ["Shiprocket Amplify", "/products/ondc"],
+      ["Delivery Boost", "/products/delivery-boost"],
+      ["Shiprocket Sense", "/products/sense"],
+      ["Shiprocket Trends", "/products/trends"],
     ],
   },
   {
     title: "Features",
     links: [
-      ["Cash on Delivery", "/features/cod-cash-on-delivery-courier-services/"],
-      ["Serviceable Pin Codes", "/features/serviceable-pin-codes/"],
-      ["API Integration", "/features/api-integeration/"],
-      ["Multiple Pickup Locations", "/features/multiple-pick-up-locations/"],
-      ["Print Shipping Labels", "/features/print-courier-labels/"],
-      ["Email & SMS Notifications", "/features/email-sms-notification/"],
-      ["Amazon Self-Ship", "/amazon-self-ship/"],
-      ["All Features", "/features/"],
+      ["Cash on Delivery", "/platform/cash-on-delivery"],
+      ["Serviceable Pin Codes", "/platform/serviceable-pincodes"],
+      ["API Integration", "/platform/api-integration"],
+      ["Multiple Pickup Locations", "/platform/multiple-pickup"],
+      ["Print Shipping Labels", "/platform/print-shipping-labels"],
+      ["Email & SMS Notifications", "/platform/email-sms-notification"],
+      ["Amazon Self-Ship", "/platform/amazon-self-ship"],
+      ["All Features", "/platform/all-features"],
     ],
   },
   {
     title: "Partner",
     links: [
-      ["Carrier", "/carrier-integrations/"],
-      ["Technology", "/channel-integrations/"],
-      ["Become a Partner", "/partners/"],
+      ["Carrier", "/partners/carrier-integrations"],
+      ["Technology", "/partners/channel-integrations"],
+      ["Become a Partner", "/partners/become-a-partner"],
     ],
   },
   {
     title: "Resources",
     links: [
-      ["Shipping Rate Calculator", "/shipping-rate-calculator/"],
-      ["Volumetric Weight Calculator", "/volumetric-weight-calculator/"],
-      ["Free eCommerce Tools", "/tools/"],
-      ["Knowledge Base", "https://support.shiprocket.in/support/home"],
-      ["Coupons", "/coupons/"],
-      ["FAQ's", "/faq/"],
-      ["Developers", "/developers/"],
-      ["Blog", "/blog/"],
-      ["Web Stories", "/web-stories/"],
-      ["Ebook", "/ebooks/"],
-      ["Encyclopedia", "/encyclopedia/"],
-      ["Videos and Podcast", "/podcasts/"],
-      ["Showcase Your Brand", "/showcase-your-brand/"],
-      ["Tech Sphere", "/techsphere/"],
-      ["Data Lens", "https://datalens.shiprocket.in"],
+      ["Shipping Rate Calculator", "/resources/shipping-rate-calculator"],
+      ["Volumetric Weight Calculator", "/resources/volumetric-weight-calculator"],
+      ["Free eCommerce Tools", "/resources/free-ecommerce-tools"],
+      ["Knowledge Base", "/resources/knowledge-base"],
+      ["Coupons", "/pricing"],
+      ["FAQ's", "/resources/faq"],
+      ["Developers", "/resources/developers"],
+      ["Blog", "/resources/blog"],
+      ["Web Stories", "/quick-blog"],
+      ["Ebook", "/resources/ebooks"],
+      ["Encyclopedia", "/resources/encyclopedia"],
+      ["Videos and Podcast", "/resources/videos-and-podcasts"],
+      ["Showcase Your Brand", "/pages/careers"],
+      ["Tech Sphere", "/shiprocketx/blog"],
+      ["Data Lens", "/products/trends"],
     ],
   },
   {
     title: "Company",
     links: [
-      ["About Us", "/about-us/"],
-      ["Contact Us", "/contact/"],
-      ["Customers", "/customers/"],
-      ["Careers", "https://careers.shiprocket.in/"],
-      ["Investor Relations", "/investor-relations/"],
+      ["About Us", "/pages/aboutus"],
+      ["Contact Us", "/pages/contactus"],
+      ["Customers", "/pages/careers"],
+      ["Careers", "/pages/careers"],
+      ["Investor Relations", "/investors"],
     ],
     extraTitle: "Support",
     extraLinks: [
-      ["Help Center", "https://support.shiprocket.in/support/home"],
+      ["Help Center", "/resources/faq"],
     ],
   },
 ];
@@ -205,7 +204,7 @@ function Footer() {
                 <a
                   href="https://apps.apple.com/in/app/shiprocket/id1444055257?ls=1&mt=8"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noreferrer"
                 >
                   <img
                     src="https://shiprocket.in/wp-content/uploads/2024/11/IOS.png"
@@ -253,11 +252,11 @@ function Footer() {
           <p>© 2026 Shiprocket. All rights reserved.</p>
 
           <div className="footer-bottom-links">
-            <a href="/terms-conditions/">Terms & Conditions</a>
-            <a href="/privacy-policy/">Privacy Policy</a>
-            <a href="/policy-compliance/">Compliance</a>
-            <a href="/refund-cancellation-policy/">
-              Refund & Cancellation Policy
+            <a href="/shiprocketx/terms">Terms &amp; Conditions</a>
+            <a href="/shiprocketx/terms">Privacy Policy</a>
+            <a href="/shiprocketx/prohibited-items">Compliance</a>
+            <a href="/products/returns">
+              Refund &amp; Cancellation Policy
             </a>
           </div>
         </div>

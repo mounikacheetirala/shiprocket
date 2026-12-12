@@ -756,3 +756,15 @@ body,
 @media (max-width: 480px) {
   .ir-footer-grid { grid-template-columns:minmax(0,1fr) !important; }
 }
+/* Enforce 20px left/right padding on the navbar */
+.ir-header,
+.ir-header.ir-header {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+.ir-header .ir-container,
+.ir-header .ir-header-row {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}

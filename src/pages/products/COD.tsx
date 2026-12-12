@@ -208,13 +208,13 @@ const EarlyCod: React.FC = () => {
                 </a>
                 <div className="sub-dropdown-panel">
                   <a href="#early-cod-overview">2-Day Remittance</a>
-                  <a href="#instant-cod-section">Instant COD</a>
-                  <a href="#early-cod-faq">FAQs</a>
+                  <a href="/products/cod">Instant COD</a>
+                  <a href="/resources/faq">FAQs</a>
                 </div>
               </li>
               <li className="sub-nav-item">
                 <a
-                  href="https://app.shiprocket.in/newlogin"
+                  href="/pages/login"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="sub-cta-button"
@@ -533,7 +533,7 @@ const EarlyCod: React.FC = () => {
                 <li><a href="/resources/shipping-rate-calculator">Shipping Rate Calculator</a></li>
                 <li><a href="/resources/volumetric-weight-calculator">Volumetric Weight Calculator</a></li>
                 <li><a href="/resources/free-ecommerce-tools">Free eCommerce Tools</a></li>
-                <li><a href="https://support.shiprocket.in/support/home" target="_blank" rel="noopener noreferrer">Knowledge Base</a></li>
+                <li><a href= "/resources/knowledge-base" target="_blank" rel="noopener noreferrer">Knowledge Base</a></li>
                 <li><a href="/resources/developers">Developers</a></li>
                 <li><a href="/resources/blog">Blog</a></li>
               </ul>

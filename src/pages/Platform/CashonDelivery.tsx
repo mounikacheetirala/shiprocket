@@ -726,7 +726,7 @@ const CashOnDeliveryPage: React.FC = () => {
                   remitted within 24 hours of order shipping.
                 </p>
                 <a
-                  href="https://www.shiprocket.in/instant-cod/"
+                  href="/products/cod"
                   className="cod-white-btn"
                 >
                   Know more

@@ -620,8 +620,8 @@ const DelightTracking: React.FC = () => {
                 </li>
                 <li>
                   <a
-                    href="https://support.shiprocket.in/support/home"
-                    target="_blank"
+                        href= "/resources/knowledge-base"
+                        target="_blank"
                     rel="noopener noreferrer"
                   >
                     Knowledge Base

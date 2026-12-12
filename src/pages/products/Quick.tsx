@@ -342,7 +342,7 @@ const FOOTER_RESOURCES = [
   { label: 'Shipping Rate Calculator', href: '/resources/shipping-rate-calculator' },
   { label: 'Volumetric Weight Calculator', href: '/resources/volumetric-weight-calculator' },
   { label: 'Free eCommerce Tools', href: '/resources/free-ecommerce-tools' },
-  { label: 'Knowledge Base', href: 'https://support.shiprocket.in/support/home' },
+  { label: 'Knowledge Base', href:  "/resources/knowledge-base" },
   { label: 'Coupons', href: '/coupons/' },
   { label: "FAQ's", href: '/resources/faq' },
   { label: 'Developers', href: '/resources/developers' },

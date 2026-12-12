@@ -269,63 +269,63 @@ const TEAM_PHOTOS: TeamPhoto[] = [
 ];
 
 const FOOTER_PRODUCTS = [
-  { label: 'Shiprocket Shipping', href: '/shipping/' },
-  { label: 'ShiprocketX', href: '/x/' },
-  { label: 'Shiprocket Cargo', href: 'https://cargo.shiprocket.in/' },
-  { label: 'fastrr By Shiprocket', href: 'https://www.fastrr.ai/' },
-  { label: 'Shiprocket Quick', href: '/quick/' },
-  { label: 'Shiprocket Fulfillment', href: 'https://fulfillment.shiprocket.in/' },
-  { label: 'Shiprocket Capital', href: '/capital/' },
-  { label: 'Shiprocket Packaging', href: 'https://packaging.shiprocket.in/' },
-  { label: 'Shiprocket Omuni', href: 'https://omuni.com/' },
-  { label: 'Shiprocket Promise', href: 'https://www.shiprocket.in/promise/' },
-  { label: 'Shiprocket Amplify', href: 'https://www.shiprocket.in/amplify/' },
-  { label: 'Delivery Boost', href: 'https://www.shiprocket.in/delivery-boost/' },
-  { label: 'Shiprocket Sense', href: 'https://www.shiprocket.in/sense/' },
-  { label: 'Shiprocket Trends', href: 'https://trends.shiprocket.in/' },
+  { label: 'Shiprocket Shipping', href: '/' },
+  { label: 'ShiprocketX', href: '/products/shiprocketx' },
+  { label: 'Shiprocket Cargo', href: '/products/cargo' },
+  { label: 'fastrr By Shiprocket', href: '/products/fastrr' },
+  { label: 'Shiprocket Quick', href: '/products/quick' },
+  { label: 'Shiprocket Fulfillment', href: '/products/fulfillment' },
+  { label: 'Shiprocket Capital', href: '/products/capital' },
+  { label: 'Shiprocket Packaging', href: '/products/packaging' },
+  { label: 'Shiprocket Omuni', href: '/products/omuni' },
+  { label: 'Shiprocket Promise', href: '/products/promise' },
+  { label: 'Shiprocket Amplify', href: '/products/ondc' },
+  { label: 'Delivery Boost', href: '/products/delivery-boost' },
+  { label: 'Shiprocket Sense', href: '/products/sense' },
+  { label: 'Shiprocket Trends', href: '/products/trends' },
 ];
 
 const FOOTER_FEATURES = [
-  { label: 'Cash on Delivery', href: '/features/cod-cash-on-delivery-courier-services/' },
-  { label: 'Serviceable Pin Codes', href: '/features/serviceable-pin-codes/' },
-  { label: 'API Integration', href: '/features/api-integeration/' },
-  { label: 'Multiple Pickup Locations', href: '/features/multiple-pick-up-locations/' },
-  { label: 'Print Shipping Labels', href: '/features/print-courier-labels/' },
-  { label: 'Email & SMS Notifications', href: '/features/email-sms-notification/' },
-  { label: 'Amazon Self-Ship', href: '/amazon-self-ship/' },
-  { label: 'All Features', href: '/features/' },
+  { label: 'Cash on Delivery', href: '/platform/cash-on-delivery' },
+  { label: 'Serviceable Pin Codes', href: '/platform/serviceable-pincodes' },
+  { label: 'API Integration', href: '/platform/api-integration' },
+  { label: 'Multiple Pickup Locations', href: '/platform/multiple-pickup' },
+  { label: 'Print Shipping Labels', href: '/platform/print-shipping-labels' },
+  { label: 'Email & SMS Notifications', href: '/platform/email-sms-notification' },
+  { label: 'Amazon Self-Ship', href: '/platform/amazon-self-ship' },
+  { label: 'All Features', href: '/platform/all-features' },
 ];
 
 const FOOTER_PARTNERS = [
-  { label: 'Carrier', href: '/carrier-integrations/' },
-  { label: 'Technology', href: '/channel-integrations/' },
-  { label: 'Become a Partner', href: '/partners/' },
+  { label: 'Carrier', href: '/partners/carrier-integrations' },
+  { label: 'Technology', href: '/partners/channel-integrations' },
+  { label: 'Become a Partner', href: '/partners/become-a-partner' },
 ];
 
 const FOOTER_RESOURCES = [
-  { label: 'Shipping Rate Calculator', href: '/shipping-rate-calculator/' },
-  { label: 'Volumetric Weight Calculator', href: '/volumetric-weight-calculator/' },
-  { label: 'Free eCommerce Tools', href: '/tools/' },
-  { label: 'Knowledge Base', href: 'https://support.shiprocket.in/support/home' },
-  { label: 'Coupons', href: '/coupons/' },
-  { label: "FAQ's", href: '/faq/' },
-  { label: 'Developers', href: '/developers/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'Web Stories', href: 'https://www.shiprocket.in/web-stories/' },
-  { label: 'Ebook', href: '/ebooks/' },
-  { label: 'Encyclopedia', href: '/encyclopedia/' },
-  { label: 'Videos and Podcast', href: '/podcasts/' },
-  { label: 'Showcase Your Brand', href: '/showcase-your-brand/' },
-  { label: 'Tech Sphere', href: 'https://www.shiprocket.in/techsphere/' },
-  { label: 'Data Lens', href: 'https://datalens.shiprocket.in' },
+  { label: 'Shipping Rate Calculator', href: '/resources/shipping-rate-calculator' },
+  { label: 'Volumetric Weight Calculator', href: '/resources/volumetric-weight-calculator' },
+  { label: 'Free eCommerce Tools', href: '/resources/free-ecommerce-tools' },
+  { label: 'Knowledge Base', href: '/resources/knowledge-base' },
+  { label: 'Coupons', href: '/pricing' },
+  { label: "FAQ's", href: '/resources/faq' },
+  { label: 'Developers', href: '/resources/developers' },
+  { label: 'Blog', href: '/resources/blog' },
+  { label: 'Web Stories', href: '/quick-blog' },
+  { label: 'Ebook', href: '/resources/ebooks' },
+  { label: 'Encyclopedia', href: '/resources/encyclopedia' },
+  { label: 'Videos and Podcast', href: '/resources/videos-and-podcasts' },
+  { label: 'Showcase Your Brand', href: '/pages/careers' },
+  { label: 'Tech Sphere', href: '/shiprocketx/blog' },
+  { label: 'Data Lens', href: '/products/trends' },
 ];
 
 const FOOTER_COMPANY = [
   { label: 'About Us', href: '/pages/aboutus' },
   { label: 'Contact Us', href: '/pages/contactus' },
-  { label: 'Customers', href: '/pages/customers' },
+  { label: 'Customers', href: '/pages/careers' },
   { label: 'Careers', href: '/pages/careers' },
-  { label: 'Investor Relations', href: 'https://www.shiprocket.in/investor-relations/' },
+  { label: 'Investor Relations', href: '/investors' },
 ];
 
 export default function AboutUsPage(): React.JSX.Element {
@@ -407,7 +407,7 @@ export default function AboutUsPage(): React.JSX.Element {
   return (
     <div className="sr-about-page">
       {/* Top Promo Strip */}
-      <CompactHeader/>
+      <CompactHeader />
       <section className="topHeader" aria-label="Promotional banner">
         <div className="sr-about-container">
           <div className="sr-promo-bar">
@@ -423,9 +423,7 @@ export default function AboutUsPage(): React.JSX.Element {
             <div className="ctaCol">
               <span>*T&amp;C Apply.</span>
               <a
-              href="/pages/login"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/pages/login"
                 className="link-click"
               >
                 Signup Now
@@ -461,7 +459,7 @@ export default function AboutUsPage(): React.JSX.Element {
               <br />
               you with just about everything you need to provide a delightful customer experience.
             </p>
-            <a href="/shipping/" className="blueBtn">
+            <a href="/products/fulfillment" className="blueBtn">
               Explore solutions
             </a>
           </div>
@@ -722,9 +720,7 @@ export default function AboutUsPage(): React.JSX.Element {
             </h2>
             <p>Transforming the world of shipping by making it accessible to everyone</p>
             <a
-              href="https://careers.shiprocket.in/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/pages/careers"
               className="blueBtn"
             >
               Careers at Shiprocket
@@ -754,10 +750,8 @@ export default function AboutUsPage(): React.JSX.Element {
                 Let’s help you <br /> skyrocket your business
               </h2>
               <a
-                href="https://app.shiprocket.in/newlogin"
+                href="/pages/login"
                 className="whiteBtn"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 Explore now
               </a>
@@ -910,7 +904,7 @@ export default function AboutUsPage(): React.JSX.Element {
               <h3 className="widget-title sr-footer-gap">Support</h3>
               <ul className="menu">
                 <li>
-                  <a href="https://support.shiprocket.in/support/home" target="_blank" rel="noopener noreferrer">
+                  <a href="/resources/faq">
                     Help Center
                   </a>
                 </li>
@@ -921,16 +915,16 @@ export default function AboutUsPage(): React.JSX.Element {
           <div className="copyrightRow">
             <p className="footer_copyright">© 2026 Shiprocket. All rights reserved.</p>
             <div className="linksFooter">
-              <a href="https://www.shiprocket.in/terms-conditions/" className="copyrightLinks">
+              <a href="/shiprocketx/terms" className="copyrightLinks">
                 Terms &amp; Conditions
               </a>
-              <a href="https://www.shiprocket.in/privacy-policy/" className="copyrightLinks">
+              <a href="/shiprocketx/terms" className="copyrightLinks">
                 Privacy Policy
               </a>
-              <a href="https://www.shiprocket.in/policy-compliance/" className="copyrightLinks">
+              <a href="/shiprocketx/prohibited-items" className="copyrightLinks">
                 Compliance
               </a>
-              <a href="https://www.shiprocket.in/refund-cancellation-policy/" className="copyrightLinks">
+              <a href="/products/returns" className="copyrightLinks">
                 Refund &amp; Cancellation Policy
               </a>
             </div>

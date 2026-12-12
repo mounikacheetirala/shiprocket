@@ -271,7 +271,7 @@ const MAIN_NAVIGATION: NavGroup[] = [
           },
           {
             title: 'Knowledge Base',
-            href: 'https://support.shiprocket.in/support/home',
+            href:  "/resources/knowledge-base",   
             icon: 'https://fulfillment.shiprocket.in/wp-content/uploads/2023/03/Group-33086.svg',
           },
           {

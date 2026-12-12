@@ -158,7 +158,7 @@ const valueAddedServices: [string, string][] = [
   ["Delivery Boost", "/products/delivery-boost"],
   ["Dark Stores", "/products/darkstore"],
   ["Delight Tracking", "/products/delight-tracking"],
-  ["Instant COD", "/instant-cod/"],
+  ["Instant COD", "/products/cod"],
   ["Instant Pick Up", "/products/instant-pickup"],
   ["Shiprocket Prime", "/products/shiprocket-prime"],
   ["Omuni", "/products/omuni"],

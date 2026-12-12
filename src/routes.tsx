@@ -87,12 +87,30 @@ import ShiprocketLogin from "./pages/Login";
 import AboutUsPage from "./pages/AboutUs";
 import ContactUsPage from "./pages/Contact";
 import CustomerStoriesPage from "./pages/Careers";
+import AnnouncementsPage from "./pages/investors/Announcements";
+import DisclosuresReg46Page from "./pages/investors/Disclosures";
+import InvestorContactPage from "./pages/investors/InvestorContactPage";
+import InvestorResultsPage from "./pages/investors/InvestorResultPage";
+import IpoDisclosuresPage from "./pages/investors/IPODisclosure";
+import SustainabilityPage from "./pages/investors/Sustainability";
+
 
 export const pageRoutes: { path: string; element: ReactElement; aliases: string[] }[] = [
    { path: "/pages/login", element: <ShiprocketLogin />, aliases: ["/login"] },
    { path: "/pages/aboutus", element: <AboutUsPage />, aliases: ["/aboutus"] },
    { path: "/pages/contactus", element: <ContactUsPage />, aliases: ["/contactus"] },
    { path: "/pages/careers", element: <CustomerStoriesPage />, aliases: ["/careers"] },
+
+   { path: "/pages/investors/announcements", element: <AnnouncementsPage />, aliases: ["/announcements"] },
+      { path: "/pages/investors/disclosure", element: <DisclosuresReg46Page />, aliases: ["/disclosure"] },
+         { path: "/pages/investors/investor-contact", element: <InvestorContactPage />, aliases: ["/investor-contact"] },
+   { path: "/pages/investors/result", element: <InvestorResultsPage />, aliases: ["/investor-result"] },
+            { path: "/pages/investors/IPODisclosure", element: <IpoDisclosuresPage />, aliases: ["/ipodisclosure"] },
+               { path: "/pages/investors/sustainability", element: <SustainabilityPage />, aliases: ["/sustainability"] },
+
+
+
+
 
   { path: "/products/cargo", element: <CargoShipping />, aliases: ["/cargo"] },
   { path: "/products/quick", element: <Quick />, aliases: ["/quick"] },
